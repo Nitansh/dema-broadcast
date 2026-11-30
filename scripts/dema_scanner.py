@@ -533,6 +533,18 @@ def main():
             print_health_banner(health)
             sys.exit(1)
 
+        d = health.get("data", {})
+        if not d.get("isComplete") or d.get("isScanning"):
+            print("\n\033[93m⏳ NOTICE: Stock scan is not complete yet. Waiting for full universe scan to complete before filtering...\033[0m")
+            trigger_scan(wait=True)
+            # Re-check health after waiting
+            health = check_backend_health()
+            if not health["online"]:
+                print_health_banner(health)
+                sys.exit(1)
+        else:
+            print(f"\n\033[92m✓ Stock scan verified 100% complete\033[0m ({d.get('processedCount', 0)} / {d.get('totalStocks', 0)} stocks).")
+
         print(f"\nFiltering universe: Turnover >= ₹{args.min_turnover} Cr | Proximity <= ±{args.proximity}% to {args.level.upper()}...")
         results = filter_stocks(
             min_turnover_cr=args.min_turnover,

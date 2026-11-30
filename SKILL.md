@@ -1,12 +1,12 @@
 ---
 name: dema-broadcast-master
 description: Ultra-parallel multi-agent financial broadcast and video generation studio orchestrating Remotion, Lemo-Opuscar, kinetic motion graphics, viral hook engineering, humanized scriptwriting, and multi-platform publishing. Automatically coordinates 25+ specialized subskills across pre-production intelligence, 3-second virality hooks, velocity-matched easing, zero-clipping TradingView chart presentations, interactive beat-by-beat playbook approvals, hardware Turbo Mode rendering, and direct zero-browser YouTube Studio API uploads via ytstudio.
-version: 4.5.0
+version: 4.7.0
 ---
 
 # DEMA Broadcast Master: Unified Multi-Skill Autonomous Video Production Studio
 
-Produce institutional **16:9 Master Financial Broadcasts**, **16:9 Widescreen Technical Masterclasses**, **9:16 Viral 30-Second Social Reels / Shorts**, **Multi-Slide Carousels**, and **X Analytical Threads** with zero friction. Version 4.5.0 transforms `dema-broadcast-master` into a fully autonomous, API-first studio featuring:
+Produce institutional **16:9 Master Financial Broadcasts**, **16:9 Widescreen Technical Masterclasses**, **9:16 Viral 30-Second Social Reels / Shorts**, **Multi-Slide Carousels**, and **X Analytical Threads** with zero friction. Version 4.7.0 transforms `dema-broadcast-master` into a fully autonomous, API-first studio featuring:
 1. **Interactive Pre-Render Beat Playbook Gate**: Formulates and presents a complete beat-by-beat playbook (narration, kinetic text, visual radar, telemetry, and packaging) with attached frame stills for each beat and custom thumbnail for user approval before rendering.
 2. **Pure Dark Slate Background Law (Non-Negotiable)**: Strictly enforces black / dark slate background (`#131722` / `#0B0F19`) across all TradingView lightweight chart captures and visual containers; white chart backgrounds are prohibited.
 3. **Mandatory Directional Target Arrow Law (Non-Negotiable)**: Fully renders dynamic animated directional arrows from Live CMP (downward solid red with delta badge to support floors; upward solid green with delta badge to upside targets) AND explicitly discusses these arrow paths and percentage deltas in spoken narration.
@@ -17,6 +17,9 @@ Produce institutional **16:9 Master Financial Broadcasts**, **16:9 Widescreen Te
    - *Beat 1 (7-14s)*: All Dynamic Supports (20 DEMA, POC, VAL) with center-mapped red arrows radiating from CMP pivot
    - *Beat 2 (14-20s)*: All Breakout Targets (Target 1, Target 2) with center-mapped green arrows radiating from CMP pivot
    - *Beat 3 (20-27s)*: Related Video Bridge with animated bouncing pointer (`👇 TAP HERE`) directing mobile viewers to the native YouTube Shorts "Related video" chip and linking the full 16:9 masterclass URL at the top of the description.
+7. **Mandatory Dollar Sign & Currency Telemetry Integrity Law (Non-Negotiable)**: Strictly guards against shell and PowerShell variable expansion truncation where `$3,600`, `$41`, `$83`, `$90` evaluate to empty strings (resulting in broken values like `,600.60` or `.88`). Enforces discrete script-based JSON serialization and mandatory regex validation (`validate_currency_and_data_integrity.py`) before any rendering occurs.
+8. **Mandatory VAH, VAL, POC & DEMA Screen Telemetry Completeness Law (Non-Negotiable)**: Strictly guarantees that screen boxes, level ribbons, and HUD cards displaying VAH, VAL, POC, and DEMA stack (20, 50, 100, 200) contain valid formatted rupee numbers (`₹X,XXX.XX`); zero empty strings `""` or NaN permitted.
+9. **Mandatory Dynamic Opening Screen & Roadmap Stock Synchronization Law (Non-Negotiable)**: The opening briefing screen (Chapter 1 Intro roadmap items 03, 04, 05), strap headlines, and Chapter 7 closing watchlist matrix dynamically derive tickers and levels directly from today's active `deep_dive_stocks`. Hardcoded legacy stock names are strictly prohibited.
 
 ```mermaid
 graph TD
@@ -99,6 +102,10 @@ Activate this skill whenever the user asks to:
    - Spot current retail sentiment and sector themes (e.g. "Auto sector breakout", "Defense pullback", "IT margin pressure").
 3. **Audience Intent Sensing (`social-listening` + `audience-personas`)**:
    - Formulate the primary question retail traders are asking: *"Is this a real breakout or an institutional bull trap?"*
+4. **Mandatory Currency Symbol & Dollar-Sign Preservation**:
+   - Guard strictly against PowerShell/shell variable expansion: PowerShell silently expands `$3`, `$36`, `$41`, `$83`, `$90`, etc. into empty strings if passed inside double-quoted strings (e.g., `python -c "data = {'ltp': '$3,600.60'}"` produces `,600.60` and `.88`).
+   - Always update telemetry JSON files strictly through dedicated standalone Python scripts or with escaped dollar signs (`\$`) using `json.dump(..., ensure_ascii=False)`.
+   - Run `python .agents/skills/dema-broadcast-master/scripts/validate_currency_and_data_integrity.py` to verify that all dollar commodities (Gold, Silver, WTI Crude, Brent Crude) possess intact numerical figures and leading `$` symbols prior to audio synthesis or video rendering.
 
 ---
 
@@ -190,14 +197,25 @@ Activate this skill whenever the user asks to:
 2. **Motion Physics & Easing (`cut-the-curve` + `motion-doctrine` + `60fps-animation`)**:
    - All entrances and transitions use velocity-matched deceleration: `cubic-bezier(0.16, 1, 0.3, 1)`.
    - Strictly animate GPU composite layers (`transform: translate3d(...)`, `opacity`). Never animate `width`, `height`, `top`, or `left`.
-3. **Twin Radar Sonar & Directional Arrow Doctrine (Strictly Referenced from Live Price)**:
+3. **Live CMP Sonar & Directional Arrow Doctrine (Strictly Referenced from Live Price)**:
    - **All Technical Levels Defined from Live Price**: Every technical level (VAH, VAL, POC, 20 DEMA, 50 DEMA, 100 DEMA, 200 DEMA, Target 1, Target 2, and Trailing Stop) is systematically mapped and visually referenced from the current market price ($P_{\text{CMP}}$).
-   - **Live CMP Beeping Sonar**: Anchored strictly at the latest candle tip ($X \approx 50.5\%, Y = P_{\text{CMP}}$) with an expanding green radar pulse and attached floating badge showing the live price (`● ₹{CMP} LIVE`).
-   - **Active Level Radar Sonar & Price Over It**: In every single phase and beat, a dedicated radar beeping sonar pulses along the active level line in the open canvas ($X \approx 66\% - 80\%$), with a floating badge placed directly OVER the beeping sonar (`◈ {LEVEL_NAME}: ₹{LEVEL_PRICE}`).
+   - **Live CMP Beeping Sonar (Primary Radar Origin)**: Anchored strictly at the latest candle close ($X \approx 50.0\%, Y = P_{\text{CMP}}$) with an expanding dual-ring radar pulse (`scale(pingScale * 1.6)`, `scale(pingScale)`) and attached floating badge showing the live price (`● ₹{CMP} LIVE`). All directional vectors originate directly from this CMP beacon center.
+   - **Target Level Lock-On Reticle & Badge Over It**: In every single phase and beat, a precision target reticle (dashed lock-on ring + center pip) sits at the active level line in the open forecast corridor ($X \approx 72\% - 80\%$), with a floating badge placed directly OVER the reticle (`◈ {LEVEL_NAME}: ₹{LEVEL_PRICE}`).
    - **Full-Spectrum Directional Arrow from Live Price to Given Level**:
-     * **Origin**: Arrow originates strictly at the Live Candle Tip ($X_1 = 50.5\%, Y_1 = P_{\text{CMP}}$).
-     * **Level Below Live Price ($P_{\text{Level}} < P_{\text{CMP}}$)**: Applies to downward support levels (VAL, POC, 20 DEMA, 50 DEMA, 100 DEMA, 200 DEMA, Trailing Stop). The arrow points **DOWNWARDS** to the given level in solid **RED (`#FE6B3D`)** with a red arrowhead marker (`url(#arrow-red-point)`), accompanied by a collision-free delta badge ($X_{\text{mid}} \approx 40\%$): `↘ DOWN -₹{delta} (-{pct}%) BELOW LIVE`.
-     * **Level Above Live Price ($P_{\text{Level}} > P_{\text{CMP}}$)**: Applies to upward upside targets (Target 1 / Session High, Target 2 / Value Corridor). The arrow points **UPWARDS** to the given level in solid **GREEN (`#10B981`)** with a green arrowhead marker (`url(#arrow-green-point)`), accompanied by a delta badge: `↗ UP +₹{delta} (+{pct}%) ABOVE LIVE`.
+     * **Origin**: Arrow originates strictly at the Live Candle Tip ($X_1 = 50.0\%, Y_1 = P_{\text{CMP}}$).
+     * **Level Below Live Price ($P_{\text{Level}} < P_{\text{CMP}}$)**: Applies to downward support levels (VAL, POC, 20 DEMA, 50 DEMA, 100 DEMA, 200 DEMA, Trailing Stop). The arrow points **DOWNWARDS** to the given level in solid **RED (`#FE6B3D`)** with a red arrowhead marker (`url(#arrow-red-point)`), accompanied by a collision-free delta badge ($X_{\text{mid}} \approx 45\%$): `↘ DOWN -₹{delta} (-{pct}%) BELOW LIVE`.
+     * **Level Above Live Price ($P_{\text{Level}} > P_{\text{CMP}}$)**: Applies to upward upside targets (Target 1, Target 2, VAH). The arrow points **UPWARDS** to the given level in solid **GREEN (`#10B981`)** with a green arrowhead marker (`url(#arrow-green-point)`), accompanied by a delta badge: `↗ UP +₹{delta} (+{pct}%) ABOVE LIVE`.
+     * **Dynamic Polarity Rule**: Never hardcode `isBelow: true/false`. Always calculate dynamically from $(Y_{\text{Level}} < Y_{\text{CMP}})$ so the arrow direction and badge always match reality.
+     * **Dynamic Support Fallback (When 20 DEMA > CMP)**: Always verify $P_{\text{Support}} < P_{\text{CMP}}$. If 20 DEMA sits above CMP (e.g. in a minor pullback), do NOT draw a 20 DEMA support arrow pointing upwards. Automatically fallback to 50 DEMA, POC, or VAL as the primary downward support cushion.
+     * **Exact Mathematical Price-to-Y Calibration**:
+       - 16:9 Masterclasses: `levels_bottom_pct` coordinates MUST be derived via linear regression directly from the captured chart's right-hand price scale:
+         $$\frac{dY}{dP} = \frac{Y_{\text{ref2}} - Y_{\text{ref1}}}{P_{\text{ref2}} - P_{\text{ref1}}},\quad Y(P) = Y_{\text{ref}} + \frac{dY}{dP} \cdot (P - P_{\text{ref}}),\quad \text{bottom\_pct} = \frac{H - Y(P)}{H} \times 100\%$$
+       - 9:16 Vertical Reels Container Offset (`StockExplainerReel30s.jsx`):
+         Inside a $1000\text{px} \times 1020\text{px}$ chart container, a $1918 \times 1024$ TradingView screenshot rendered with `objectFit: 'contain'` produces centered letterboxing:
+         $$\text{RENDERED\_IMG\_H} = 1000 \times \frac{1024}{1918} \approx 533.89\text{px},\quad \text{IMG\_TOP\_OFFSET} = \frac{1020 - 533.89}{2} \approx 243.05\text{px}$$
+         $$\text{IMG\_BOTTOM\_Y} = 1020 - 243.05 = 776.95\text{px}$$
+         $$\text{Container } Y = 776.95 - \left(\frac{\text{bottom\_pct}}{100}\right) \times 533.89$$
+         *(Eliminates ~243px vertical offset in vertical reels)*.
      * **Dynamic Multi-Level State Tracking**: Audio cues dynamically resolve the active level across all 6 phases (`poc`, `val`, `dema20`, `vah`, `target1`, `target2`, `dema50`, `dema100`, `dema200`, `stop`).
 4. **Interactive Volume Profile Highlight Animation**:
    - **Trigger**: Activates automatically whenever the script discusses volume accumulation, institutional footprint, or Point of Control (Phase 1, $frame \ge 1100$).
@@ -415,6 +433,20 @@ Before publishing or delivering any video package, verify all 16 criteria:
   - *Beat 1 (7-14s)*: All Dynamic Supports (20 DEMA, POC, VAL) with center-mapped red arrows radiating from CMP pivot
   - *Beat 2 (14-20s)*: All Breakout Targets (Target 1, Target 2) with center-mapped green arrows radiating from CMP pivot
   - *Beat 3 (20-27s)*: Related Video Bridge with animated bouncing pointer (`👇 TAP HERE`) directing mobile viewers to the native YouTube Shorts "Related video" chip and linking the full 16:9 masterclass URL at the top of the description.
+- [ ] **17. Mandatory Currency Symbol & Dollar-Sign Preservation Law (NON-NEGOTIABLE)**: Verify that all dollar-denominated assets (Gold, Silver, WTI Crude, Brent Crude) retain their full numerical values and leading dollar symbols (`$3,600.60`, `+$36.00`, `$41.88`, `$83.44`, `$90.02`). Zero leading commas (`,600.60`) or leading decimal points without numbers (`.88`, `.44`, `.02`) permitted. Never update telemetry JSON files via inline PowerShell strings (`python -c "..."`) where `$X` expands to empty strings; always use dedicated Python script files and validate via `validate_currency_and_data_integrity.py`.
+- [ ] **18. Mandatory VAH, VAL, POC & DEMA Screen Telemetry Completeness Law (NON-NEGOTIABLE)**: Verify that every deep-dive stock screen and reel card displays non-empty, non-null numeric values for Value Area High (VAH), Point of Control (POC), Value Area Low (VAL), and all DEMA levels (20, 50, 100, 200). Screen boxes and telemetry HUDs must NEVER render blank or empty strings `""`. Data JSON and React components must support both top-level and nested telemetry keys (`stock.dema20`, `stock.dema.dema20`, `stock.vah`, `stock.volumeProfile.vah`, `stock.vp.vah`) with strict fallback formatting (`formatPrice`).
+- [ ] **19. Mandatory Opening Screen & Roadmap Stock Synchronization Law (NON-NEGOTIABLE)**: The opening briefing screen (Chapter 1 Intro roadmap items 03, 04, 05), strap headlines, and Chapter 7 closing watchlist matrix MUST dynamically derive stock tickers and technical structures directly from today's active `deep_dive_stocks`. Hardcoded legacy stock names (e.g. `LICI`, `SHADOWFAX`, `CUB`, `DIXON`, `TECHM`, `TATASTEEL`, `APLAPOLLO`) are strictly prohibited from appearing in straps, roadmap pills, or end cards unless they are verified active stocks for today's session.
+- [ ] **20. Mandatory Mathematical Linear Regression & 9:16 Canvas Calibration Law (NON-NEGOTIABLE)**:
+  - **Regression Equation Verification**: `levels_bottom_pct` for all levels (`cmp`, `val`, `poc`, `d20`, `d50`, `d100`, `d200`, `vah`, `target1`, `target2`, `stop`) must be calculated via two-point linear regression directly from the captured chart's right-hand price scale:
+    $$\frac{dY}{dP} = \frac{Y_{\text{ref2}} - Y_{\text{ref1}}}{P_{\text{ref2}} - P_{\text{ref1}}},\quad Y(P) = Y_{\text{ref}} + \frac{dY}{dP} \cdot (P - P_{\text{ref}}),\quad \text{bottom\_pct} = \frac{1024 - Y(P)}{1024} \times 100\%$$
+  - **9:16 Vertical Reel Canvas Calibration**: In 9:16 vertical reels (`StockExplainerReel30s.jsx`), the chart container letterboxing offset must strictly use:
+    $$Y = 776.95 - \left(\frac{\text{bottom\_pct}}{100}\right) \times 533.89$$
+    to guarantee zero vertical pixel drift.
+  - **Dynamic Support Polarity Law**: If $20\text{ DEMA} > \text{CMP}$ (minor pullback above moving average), do NOT draw a 20 DEMA support arrow pointing upwards. Automatically fallback to $50\text{ DEMA}$, $\text{POC}$, or $\text{VAL}$ as the downward cushion.
+  - **Pre-Publishing Visual Proof Inspection**: Prior to publishing, extract frame stills:
+    - 16:9: Phase 0 (Dual Arrows) and Phase 4 (Target Highway).
+    - 9:16: Frame 150 (Hook/CMP Sonar), Frame 350 (Support Arrows), and Frame 660 / 22s (Target Corridor).
+    Confirm visually that the sonar beacon sits squarely on the live candle close and that directional arrows snap directly to visible indicators with zero pixel offset.
 
 ---
 
@@ -443,7 +475,8 @@ Before publishing or delivering any video package, verify all 16 criteria:
 │   ├── build_reel_audio.py                   # 9:16 Zero-overlap TTS engine + SFX
 │   ├── render_broadcast.py                   # 16:9 Remotion concurrency render (Turbo concurrency=8)
 │   ├── render_reels.py                       # 9:16 Vertical reels renderer (Turbo concurrency=8)
-│   └── validate_market_data.py               # JSON schema validator for daily telemetry
+│   ├── validate_market_data.py               # JSON schema validator for daily telemetry
+│   └── validate_currency_and_data_integrity.py # Validates dollar signs and prevents number truncation
 ├── templates/
 │   ├── StockExplainerReel.jsx                # Universal 9:16 Vertical Explainer Reel
 │   ├── StockYouTubeExplainer16x9.jsx         # Universal 16:9 Widescreen Explainer Masterclass

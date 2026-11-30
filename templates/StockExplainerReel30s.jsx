@@ -31,11 +31,67 @@ try {
   axisbankManifest = require('../../public/data/axisbank_30s_reel_manifest.json');
 } catch (e) {}
 
+let hmaagroManifest = {};
+try {
+  hmaagroManifest = require('../../public/data/hmaagro_30s_reel_manifest.json');
+} catch (e) {}
+
+let bankbarodaManifest = {};
+try {
+  bankbarodaManifest = require('../../public/data/bankbaroda_30s_reel_manifest.json');
+} catch (e) {}
+
+let aplapollo30sManifest = {};
+try {
+  aplapollo30sManifest = require('../../public/data/aplapollo_30s_reel_manifest.json');
+} catch (e) {}
+
+let tvssrichak30sManifest = {};
+try {
+  tvssrichak30sManifest = require('../../public/data/tvssrichak_30s_reel_manifest.json');
+} catch (e) {}
+
+let lgeindia30sManifest = {};
+try {
+  lgeindia30sManifest = require('../../public/data/lgeindia_30s_reel_manifest.json');
+} catch (e) {}
+
+let reliance30sManifest = {};
+try {
+  reliance30sManifest = require('../../public/data/reliance_30s_reel_manifest.json');
+} catch (e) {}
+
+let hindpetro30sManifest = {};
+try {
+  hindpetro30sManifest = require('../../public/data/hindpetro_30s_reel_manifest.json');
+} catch (e) {}
+
+let aegislog30sManifest = {};
+try {
+  aegislog30sManifest = require('../../public/data/aegislog_30s_reel_manifest.json');
+} catch (e) {}
+
+let ongc30sManifest = {};
+try {
+  ongc30sManifest = require('../../public/data/ongc_30s_reel_manifest.json');
+} catch (e) {}
+
 const MANIFEST_MAP = {
+  reliance: reliance30sManifest,
+  hindpetro: hindpetro30sManifest,
+  aegislog: aegislog30sManifest,
+  ongc: ongc30sManifest,
+  lgeindia: lgeindia30sManifest,
+  tvssrichak: tvssrichak30sManifest,
+  aplapollo: aplapollo30sManifest,
   sunpharma: sunpharmaManifest,
   trent: trentManifest,
   tvsmotor: tvsmotorManifest,
   axisbank: axisbankManifest,
+  hmaagro: hmaagroManifest,
+  hma: hmaagroManifest,
+  bankbaroda: bankbarodaManifest,
+  bob: bankbarodaManifest,
 };
 
 export const getShortManifest = (manifestPath, propManifest) => {
@@ -117,7 +173,8 @@ export const StockExplainerReel30s = ({ manifest: propManifest, manifestPath }) 
     (c) => frame >= c.start_frame && frame <= c.end_frame
   ) || (manifest.chunks ? manifest.chunks[manifest.chunks.length - 1] : null);
 
-  // Price calculations for center-mapped arrows
+  // Precise pin point price calculations from calibrated manifest
+  const customBottom = manifest.levels_bottom_pct_9x16 || manifest.levels_bottom_pct || {};
   const levels = manifest.levels || {};
   const cmp = Number(manifest.cmp || 1000);
   const d20 = Number(levels.d20 || cmp * 0.985);
@@ -132,26 +189,51 @@ export const StockExplainerReel30s = ({ manifest: propManifest, manifestPath }) 
   const maxPrice = Math.max(...allLevels) * 1.01;
 
   // Chart Box Dimensions: width: 1000, height: 1020, top: 290, left: 40
+  // Inside this 1000x1020 box, the TradingView screenshot is 1918x1024 rendered with objectFit: 'contain'.
+  // Rendered image width = 1000px, height = 1000 * (1024 / 1918) = 533.89px.
+  // Centered vertically in 1020px container:
+  // topOffset = (1020 - 533.89) / 2 = 243.05px.
+  // bottom_pct = (1024 - Y_pixel) / 1024 * 100.
+  // Therefore, exact Y on the 1020 container is:
+  // Y = 776.95 - (bottom_pct / 100) * 533.89.
   const CHART_H = 1020;
-  const priceToY = (price) => {
-    if (maxPrice === minPrice) return CHART_H / 2;
-    const norm = (price - minPrice) / (maxPrice - minPrice);
-    // Invert because higher price is higher up (smaller Y)
-    return CHART_H - (norm * (CHART_H - 160) + 80);
+  const RENDERED_IMG_H = 1000 * (1024 / 1918); // 533.89px
+  const IMG_TOP_OFFSET = (CHART_H - RENDERED_IMG_H) / 2; // 243.05px
+  const IMG_BOTTOM_Y = CHART_H - IMG_TOP_OFFSET; // 776.95px
+
+  const pctToY = (pct) => {
+    if (pct === undefined || pct === null) return null;
+    return IMG_BOTTOM_Y - (Number(pct) / 100) * RENDERED_IMG_H;
   };
 
-  const cmpY = priceToY(cmp);
-  const d20Y = priceToY(d20);
-  const pocY = priceToY(poc);
-  const valY = priceToY(val);
-  const t1Y = priceToY(target1);
-  const t2Y = priceToY(target2);
+  const priceToY = (price, pctKey) => {
+    if (pctKey && customBottom[pctKey] !== undefined) {
+      return pctToY(customBottom[pctKey]);
+    }
+    if (maxPrice === minPrice) return CHART_H / 2;
+    const norm = (price - minPrice) / (maxPrice - minPrice);
+    return IMG_BOTTOM_Y - norm * RENDERED_IMG_H;
+  };
+
+  const cmpY = priceToY(cmp, 'cmp');
+  const d20Y = priceToY(d20, 'd20');
+  const d50Y = priceToY(d50, 'd50');
+  const pocY = priceToY(poc, 'poc');
+  const valY = priceToY(val, 'val');
+  const t1Y = priceToY(target1, 'target1');
+  const t2Y = priceToY(target2, 'target2');
+
+  // Support 1 selection: if d20 is above CMP, use d50 as primary cushion below CMP
+  const isD20Support = d20 < cmp;
+  const s1Y = isD20Support ? d20Y : d50Y;
+  const s1Price = isD20Support ? d20 : d50;
+  const s1Label = isD20Support ? '20 DEMA' : '50 DEMA';
 
   // Stagger overlapping labels if prices are too close
   let pocLabelY = pocY;
-  let d20LabelY = d20Y;
-  if (Math.abs(d20LabelY - pocLabelY) < 32) {
-    d20LabelY = pocLabelY + 32;
+  let s1LabelY = s1Y;
+  if (Math.abs(s1LabelY - pocLabelY) < 32) {
+    s1LabelY = pocLabelY + 32;
   }
 
   // Arrow draw animation progresses
@@ -433,18 +515,35 @@ export const StockExplainerReel30s = ({ manifest: propManifest, manifestPath }) 
               strokeDasharray="6 4"
               opacity="0.85"
             />
-            {/* CMP Center Dot */}
-            <circle cx="500" cy={cmpY} r="7" fill="#10B981" />
-            <circle cx="500" cy={cmpY} r="14" fill="none" stroke="#10B981" strokeWidth="2" opacity="0.6" />
+            {/* Expanding Live Sonar Radar Beacon at (500, cmpY) */}
+            <circle
+              cx="500"
+              cy={cmpY}
+              r={14 + (frame % 30) * 1.5}
+              fill="none"
+              stroke="#10B981"
+              strokeWidth="2.5"
+              opacity={Math.max(0, 1 - (frame % 30) / 30)}
+            />
+            <circle
+              cx="500"
+              cy={cmpY}
+              r={24 + (frame % 30) * 2.2}
+              fill="none"
+              stroke="#10B981"
+              strokeWidth="1.5"
+              opacity={Math.max(0, 0.7 - (frame % 30) / 30)}
+            />
+            <circle cx="500" cy={cmpY} r="8" fill="#FFFFFF" filter="drop-shadow(0 0 8px #10B981)" />
 
             {/* ============================================================ */}
             {/* PHASE 1: ALL DYNAMIC SUPPORTS (RED ARROWS DOWN FROM CMP)   */}
             {/* ============================================================ */}
             {phase >= 1 && (
               <g opacity={phase === 1 ? 1 : 0.45}>
-                {/* 1. Arrow from CMP down to 20 DEMA */}
+                {/* 1. Arrow from CMP down to Primary Dynamic Support (20D or 50D) */}
                 {(() => {
-                  const targetY = cmpY + (d20Y - cmpY) * supportsProgress;
+                  const targetY = cmpY + (s1Y - cmpY) * supportsProgress;
                   const targetX = 500 + (380 - 500) * supportsProgress;
                   return (
                     <>
@@ -460,9 +559,9 @@ export const StockExplainerReel30s = ({ manifest: propManifest, manifestPath }) 
                       />
                       <line
                         x1="100"
-                        y1={d20Y}
+                        y1={s1Y}
                         x2="900"
-                        y2={d20Y}
+                        y2={s1Y}
                         stroke="#EF4444"
                         strokeWidth="1.5"
                         strokeDasharray="4 4"
@@ -627,7 +726,7 @@ export const StockExplainerReel30s = ({ manifest: propManifest, manifestPath }) 
               <div
                 style={{
                   position: 'absolute',
-                  top: d20LabelY - 14,
+                  top: s1LabelY - 14,
                   left: 60,
                   backgroundColor: 'rgba(239, 68, 68, 0.95)',
                   color: '#FFF',
@@ -638,7 +737,7 @@ export const StockExplainerReel30s = ({ manifest: propManifest, manifestPath }) 
                   zIndex: 30,
                 }}
               >
-                ▼ 20 DEMA: ₹{d20.toFixed(2)}
+                ▼ {s1Label}: ₹{s1Price.toFixed(2)}
               </div>
 
               <div

@@ -11,112 +11,121 @@ import {
   useVideoConfig,
 } from 'remotion';
 
+// Static manifest imports for fast Remotion bundling & deterministic resolution
 let defaultManifest = {};
-try {
-  defaultManifest = require('../../public/data/cummins_explainer_manifest.json');
-} catch (e) { }
+try { defaultManifest = require('../../public/data/cummins_explainer_manifest.json'); } catch (e) { }
 
 let coalindiaManifest = {};
-try {
-  coalindiaManifest = require('../../public/data/coalindia_explainer_manifest.json');
-} catch (e) { }
+try { coalindiaManifest = require('../../public/data/coalindia_explainer_manifest.json'); } catch (e) { }
 
 let iiflcapsManifest = {};
-try {
-  iiflcapsManifest = require('../../public/data/iiflcaps_explainer_manifest.json');
-} catch (e) { }
+try { iiflcapsManifest = require('../../public/data/iiflcaps_explainer_manifest.json'); } catch (e) { }
 
 let bluestarcoManifest = {};
-try {
-  bluestarcoManifest = require('../../public/data/bluestarco_explainer_manifest.json');
-} catch (e) { }
+try { bluestarcoManifest = require('../../public/data/bluestarco_explainer_manifest.json'); } catch (e) { }
 
 let abbManifest = {};
-try {
-  abbManifest = require('../../public/data/abb_explainer_manifest.json');
-} catch (e) { }
+try { abbManifest = require('../../public/data/abb_explainer_manifest.json'); } catch (e) { }
 
 let waareeManifest = {};
-try {
-  waareeManifest = require('../../public/data/waaree_explainer_manifest.json');
-} catch (e) { }
+try { waareeManifest = require('../../public/data/waaree_explainer_manifest.json'); } catch (e) { }
 
 let itcManifest = {};
-try {
-  itcManifest = require('../../public/data/itc_explainer_manifest.json');
-} catch (e) { }
+try { itcManifest = require('../../public/data/itc_explainer_manifest.json'); } catch (e) { }
 
 let adanientManifest = {};
-try {
-  adanientManifest = require('../../public/data/adanient_explainer_manifest.json');
-} catch (e) { }
+try { adanientManifest = require('../../public/data/adanient_explainer_manifest.json'); } catch (e) { }
 
 let cochinshipManifest = {};
-try {
-  cochinshipManifest = require('../../public/data/cochinship_explainer_manifest.json');
-} catch (e) { }
+try { cochinshipManifest = require('../../public/data/cochinship_explainer_manifest.json'); } catch (e) { }
 
 let goldbeesManifest = {};
-try {
-  goldbeesManifest = require('../../public/data/goldbees_explainer_manifest.json');
-} catch (e) { }
+try { goldbeesManifest = require('../../public/data/goldbees_explainer_manifest.json'); } catch (e) { }
 
 let bharatforgManifest = {};
-try {
-  bharatforgManifest = require('../../public/data/bharatforg_explainer_manifest.json');
-} catch (e) { }
+try { bharatforgManifest = require('../../public/data/bharatforg_explainer_manifest.json'); } catch (e) { }
 
 let nhpcManifest = {};
-try {
-  nhpcManifest = require('../../public/data/nhpc_explainer_manifest.json');
-} catch (e) { }
+try { nhpcManifest = require('../../public/data/nhpc_explainer_manifest.json'); } catch (e) { }
 
 let titanManifest = {};
-try {
-  titanManifest = require('../../public/data/titan_explainer_manifest.json');
-} catch (e) { }
+try { titanManifest = require('../../public/data/titan_explainer_manifest.json'); } catch (e) { }
 
 let hindunilvrManifest = {};
-try {
-  hindunilvrManifest = require('../../public/data/hindunilvr_explainer_manifest.json');
-} catch (e) { }
+try { hindunilvrManifest = require('../../public/data/hindunilvr_explainer_manifest.json'); } catch (e) { }
 
 let marutiManifest = {};
-try {
-  marutiManifest = require('../../public/data/maruti_explainer_manifest.json');
-} catch (e) { }
+try { marutiManifest = require('../../public/data/maruti_explainer_manifest.json'); } catch (e) { }
 
 let lenskartManifest = {};
-try {
-  lenskartManifest = require('../../public/data/lenskart_explainer_manifest.json');
-} catch (e) { }
+try { lenskartManifest = require('../../public/data/lenskart_explainer_manifest.json'); } catch (e) { }
 
 let geshipManifest = {};
-try {
-  geshipManifest = require('../../public/data/geship_explainer_manifest.json');
-} catch (e) { }
+try { geshipManifest = require('../../public/data/geship_explainer_manifest.json'); } catch (e) { }
 
 let liciManifest = {};
-try {
-  liciManifest = require('../../public/data/lici_explainer_manifest.json');
-} catch (e) { }
+try { liciManifest = require('../../public/data/lici_explainer_manifest.json'); } catch (e) { }
 
 let silverbeesManifest = {};
-try {
-  silverbeesManifest = require('../../public/data/silverbees_explainer_manifest.json');
-} catch (e) { }
+try { silverbeesManifest = require('../../public/data/silverbees_explainer_manifest.json'); } catch (e) { }
 
 let ltimManifest = {};
-try {
-  ltimManifest = require('../../public/data/ltim_explainer_manifest.json');
-} catch (e) { }
+try { ltimManifest = require('../../public/data/ltim_explainer_manifest.json'); } catch (e) { }
 
 let mindtreeManifest = {};
-try {
-  mindtreeManifest = require('../../public/data/mindtree_explainer_manifest.json');
-} catch (e) { }
+try { mindtreeManifest = require('../../public/data/mindtree_explainer_manifest.json'); } catch (e) { }
+
+let sagilityManifest = {};
+try { sagilityManifest = require('../../public/data/sagility_explainer_manifest.json'); } catch (e) { }
+
+let sunpharmaManifest = {};
+try { sunpharmaManifest = require('../../public/data/sunpharma_explainer_manifest.json'); } catch (e) { }
+
+let trentManifest = {};
+try { trentManifest = require('../../public/data/trent_explainer_manifest.json'); } catch (e) { }
+
+let tvsmotorManifest = {};
+try { tvsmotorManifest = require('../../public/data/tvsmotor_explainer_manifest.json'); } catch (e) { }
+
+let axisbankManifest = {};
+try { axisbankManifest = require('../../public/data/axisbank_explainer_manifest.json'); } catch (e) { }
+
+let hmaagroManifest = {};
+try { hmaagroManifest = require('../../public/data/hmaagro_explainer_manifest.json'); } catch (e) { }
+
+let bankbarodaManifest = {};
+try { bankbarodaManifest = require('../../public/data/bankbaroda_explainer_manifest.json'); } catch (e) { }
+
+let aplapolloManifest = {};
+try { aplapolloManifest = require('../../public/data/aplapollo_explainer_manifest.json'); } catch (e) { }
+
+let tvssrichakManifest = {};
+try { tvssrichakManifest = require('../../public/data/tvssrichak_explainer_manifest.json'); } catch (e) { }
+
+let lgeindiaManifest = {};
+try { lgeindiaManifest = require('../../public/data/lgeindia_explainer_manifest.json'); } catch (e) { }
+
+let relianceManifest = {};
+try { relianceManifest = require('../../public/data/reliance_explainer_manifest.json'); } catch (e) { }
+
+let hindpetroManifest = {};
+try { hindpetroManifest = require('../../public/data/hindpetro_explainer_manifest.json'); } catch (e) { }
+
+let aegislogManifest = {};
+try { aegislogManifest = require('../../public/data/aegislog_explainer_manifest.json'); } catch (e) { }
+
+let ongcManifest = {};
+try { ongcManifest = require('../../public/data/ongc_explainer_manifest.json'); } catch (e) { }
 
 const MANIFEST_MAP = {
+  reliance: relianceManifest,
+  hindpetro: hindpetroManifest,
+  hpcl: hindpetroManifest,
+  aegislog: aegislogManifest,
+  ongc: ongcManifest,
+  lgeindia: lgeindiaManifest,
+  tvssrichak: tvssrichakManifest,
+  aplapollo: aplapolloManifest,
   cummins: defaultManifest,
   cumminsind: defaultManifest,
   coalindia: coalindiaManifest,
@@ -148,6 +157,19 @@ const MANIFEST_MAP = {
   ltim: ltimManifest,
   ltimindtree: ltimManifest,
   mindtree: mindtreeManifest.symbol ? mindtreeManifest : ltimManifest,
+  sagility: sagilityManifest,
+  sagilityindia: sagilityManifest,
+  sunpharma: sunpharmaManifest,
+  sunpharmaceutical: sunpharmaManifest,
+  trent: trentManifest,
+  tvsmotor: tvsmotorManifest,
+  tvs: tvsmotorManifest,
+  axisbank: axisbankManifest,
+  axis: axisbankManifest,
+  hmaagro: hmaagroManifest,
+  hma: hmaagroManifest,
+  bankbaroda: bankbarodaManifest,
+  bob: bankbarodaManifest,
 };
 
 import {
@@ -220,8 +242,8 @@ export const getStockManifest = (manifestPath, propManifest) => {
 
 /* =========================================================================
    UNIVERSAL 16:9 WIDESCREEN YOUTUBE EXPLAINER CORE (1920x1080 @ 30fps)
-   Decluttered Single-Level Laser Protocol + Institutional Telemetry Sidebar
-   Exact Cummins India Master Benchmark Standard
+   Full-Spectrum Directional Target Arrows (Live to Low & High)
+   Pure Dark Slate Background + Dynamic Mathematical Level Sync
    ========================================================================= */
 export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath }) => {
   const frame = useCurrentFrame();
@@ -239,7 +261,7 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
   const endWipe = manifest.end_wipe_frame || 3356;
   const showHud = frame >= 10 && frame < endWipe + 8;
 
-  // Active Phase (0 to 5)
+  // Active Phase (0 to 5) strictly synced with cue timestamps
   const phase =
     frame < cue1 ? 0 :
       frame < cue2 ? 1 :
@@ -272,44 +294,42 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
     }
   }
 
-  const borderRotateDeg = (frame * 3.5) % 360;
-
   // Camera Motion (Targeted Deep Zoom directly on the active level being discussed)
   let cameraScale = 1.0;
   let cameraPanX = 0;
   let cameraPanY = 0;
 
   if (phase === 0) {
-    const p0 = clamp01(frame / cue1);
-    cameraScale = interpolate(p0, [0, 1], [1.0, 1.03]);
+    const p0 = clamp01(frame / Math.max(1, cue1));
+    cameraScale = interpolate(p0, [0, 1], [1.0, 1.02]);
     cameraPanX = 0;
     cameraPanY = 0;
   } else if (phase === 1) {
     const p1 = clamp01((frame - cue1) / 24);
-    cameraScale = interpolate(p1, [0, 1], [1.03, 1.28]);
-    cameraPanX = interpolate(p1, [0, 1], [0, -20]);
-    cameraPanY = interpolate(p1, [0, 1], [0, -45]);
+    cameraScale = interpolate(p1, [0, 1], [1.02, 1.05]);
+    cameraPanX = interpolate(p1, [0, 1], [0, -10]);
+    cameraPanY = interpolate(p1, [0, 1], [0, -12]);
   } else if (phase === 2) {
     const p2 = clamp01((frame - cue2) / 24);
-    cameraScale = interpolate(p2, [0, 1], [1.28, 1.22]);
-    cameraPanX = interpolate(p2, [0, 1], [-20, 15]);
-    cameraPanY = interpolate(p2, [0, 1], [-45, -15]);
+    cameraScale = interpolate(p2, [0, 1], [1.05, 1.03]);
+    cameraPanX = interpolate(p2, [0, 1], [-10, 10]);
+    cameraPanY = interpolate(p2, [0, 1], [-12, -5]);
   } else if (phase === 3) {
     const p3 = clamp01((frame - cue3) / 24);
-    const recoil = Math.sin(clamp01((frame - cue3) / 22) * Math.PI) * 12;
-    cameraScale = interpolate(p3, [0, 1], [1.22, 1.30]);
-    cameraPanX = interpolate(p3, [0, 1], [15, 30]);
-    cameraPanY = interpolate(p3, [0, 1], [-15 + recoil, 10]);
+    cameraScale = interpolate(p3, [0, 1], [1.03, 1.04]);
+    cameraPanX = interpolate(p3, [0, 1], [10, 12]);
+    cameraPanY = interpolate(p3, [0, 1], [-5, 0]);
   } else if (phase === 4) {
     const p4 = clamp01((frame - cue4) / 24);
-    cameraScale = interpolate(p4, [0, 1], [1.30, 1.24]);
-    cameraPanX = interpolate(p4, [0, 1], [30, 20]);
-    cameraPanY = interpolate(p4, [0, 1], [10, 30]);
+    // In Phase 4 (Targets), keep scale at 1.0 and panY at 0 so all overhead targets remain 100% visible
+    cameraScale = interpolate(p4, [0, 1], [1.04, 1.0]);
+    cameraPanX = interpolate(p4, [0, 1], [12, 0]);
+    cameraPanY = 0;
   } else {
     const p5 = clamp01((frame - cue5) / Math.max(1, endWipe - cue5));
-    cameraScale = interpolate(p5, [0, 1], [1.24, 1.06]);
-    cameraPanX = interpolate(p5, [0, 1], [20, 0]);
-    cameraPanY = interpolate(p5, [0, 1], [30, 10]);
+    cameraScale = 1.0;
+    cameraPanX = 0;
+    cameraPanY = 0;
   }
 
   const strapConfig = manifest.strap_config?.[String(phase)] || {
@@ -317,7 +337,7 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
     tabBg: COLORS.gold,
     tabColor: COLORS.ink,
     contextChip: `NSE · ${manifest.symbol || 'STOCK'}`,
-    headline: 'BELOW CMP = SUPPORT | ABOVE CMP = TARGET & RESISTANCE',
+    headline: 'BELOW CMP = SUPPORT (RED ARROW) | ABOVE CMP = TARGET (GREEN ARROW)',
     rightSource: `CMP ₹${fmtPrice(manifest.cmp || 1000)}`,
   };
 
@@ -331,19 +351,43 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
   }[phase];
 
   const chartImg = manifest.chart_image || `charts/${manifest.symbol}_1D_chart.png`;
-  const levels = manifest.levels || {
-    cmp: manifest.cmp || 1000,
-    poc: parseNum(manifest.cmp, 1000) * 0.95,
-    val: parseNum(manifest.cmp, 1000) * 0.91,
-    d20: parseNum(manifest.cmp, 1000) * 0.97,
-    d50: parseNum(manifest.cmp, 1000) * 1.00,
-    d100: parseNum(manifest.cmp, 1000) * 1.08,
-    d200: parseNum(manifest.cmp, 1000) * 1.18,
-    vah: parseNum(manifest.cmp, 1000) * 1.06,
+  
+  // Extract technical levels directly from manifest
+  const rawLevels = manifest.levels || {};
+  const cmpPrice = parseNum(rawLevels.cmp || manifest.cmp, 1000);
+  const d20Price = parseNum(rawLevels.d20, cmpPrice * 0.98);
+  const d50Price = parseNum(rawLevels.d50, cmpPrice * 0.95);
+  const d100Price = parseNum(rawLevels.d100, cmpPrice * 0.92);
+  const d200Price = parseNum(rawLevels.d200, cmpPrice * 0.90);
+  const pocPrice = parseNum(rawLevels.poc, cmpPrice * 0.96);
+  const valPrice = parseNum(rawLevels.val, cmpPrice * 0.91);
+  const vahPrice = parseNum(rawLevels.vah, cmpPrice * 1.02);
+  const target1Price = parseNum(rawLevels.target1, vahPrice);
+  const target2Price = parseNum(rawLevels.target2, target1Price * 1.03);
+  const stopPrice = parseNum(rawLevels.stop, d200Price);
+  const turnoverCr = rawLevels.turnover_cr || (
+    manifest.symbol === 'AXISBANK' ? 3106 :
+    manifest.symbol === 'TVSMOTOR' ? 511 :
+    manifest.symbol === 'TRENT' ? 408 : 361
+  );
+
+  const levels = {
+    cmp: cmpPrice,
+    d20: d20Price,
+    d50: d50Price,
+    d100: d100Price,
+    d200: d200Price,
+    poc: pocPrice,
+    val: valPrice,
+    vah: vahPrice,
+    target1: target1Price,
+    target2: target2Price,
+    stop: stopPrice,
+    turnover_cr: turnoverCr,
   };
 
   // Adaptive Price-to-Position Mapper
-  const allLevelVals = [levels.val, levels.poc, levels.d20, levels.cmp, levels.d50, levels.vah, levels.d100, levels.d200]
+  const allLevelVals = [levels.val, levels.poc, levels.d20, levels.cmp, levels.d50, levels.vah, levels.d100, levels.d200, levels.target1, levels.target2]
     .map((v) => parseNum(v))
     .filter(Boolean);
   const minPrice = Math.min(...allLevelVals) * 0.985;
@@ -355,291 +399,272 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
     return Math.max(14, Math.min(86, 16 + norm * 68));
   };
 
+  // Precise verified screen positions from manifest
   const customBottom = manifest.levels_bottom_pct_16x9 || manifest.levels_bottom_pct || {};
   const cmpBottom = customBottom.cmp ?? priceToYPct(levels.cmp);
   const pocBottom = customBottom.poc ?? priceToYPct(levels.poc);
   const valBottom = customBottom.val ?? priceToYPct(levels.val);
   const d20Bottom = customBottom.d20 ?? priceToYPct(levels.d20);
   const d50Bottom = customBottom.d50 ?? priceToYPct(levels.d50);
-  const vahBottom = customBottom.vah ?? customBottom.buy ?? priceToYPct(levels.vah);
+  const vahBottom = customBottom.vah ?? priceToYPct(levels.vah);
   const d100Bottom = customBottom.d100 ?? priceToYPct(levels.d100);
   const d200Bottom = customBottom.d200 ?? priceToYPct(levels.d200);
-  const target1Bottom = customBottom.target1 ?? priceToYPct(levels.target1 || levels.d20 || 414.0);
-  const target2Bottom = customBottom.target2 ?? priceToYPct(levels.target2 || levels.poc || 422.5);
+  const target1Bottom = customBottom.target1 ?? priceToYPct(levels.target1);
+  const target2Bottom = customBottom.target2 ?? Math.min(97, target1Bottom + 8);
+  const stopBottom = customBottom.stop ?? d200Bottom;
 
-  // Active Technical Level & Directional Geometry
-  let activeLevel = null;
-  let isVolumeActive = false;
+  // Active level mapping strictly matching captions for each phase
+  // Phase 0: Dual arrows (Live -> Support Red & Live -> Target Green)
+  // Phase 1: Live -> POC/VAL Red arrow + Volume Surge
+  // Phase 2: Live -> 20 DEMA Red arrow
+  // Phase 3: Live -> VAH Green arrow
+  // Phase 4: Live -> Target 1 & Target 2 Green arrows
+  // Phase 5: Live -> Trailing Stop Red arrow
+  let phaseTargetLevel = null;
+  let phaseSupportLevel = null;
 
-  if (manifest.symbol === 'SILVERBEES') {
-    if (phase === 0) {
-      if (frame < 360) {
-        activeLevel = {
-          key: 'cmp',
-          name: 'LIVE CMP',
-          label: 'LIVE CMP',
-          price: parseNum(levels.cmp),
-          bottom: cmpBottom,
-          color: '#10B981',
-          context: 'CURRENT MARKET PIVOT',
-        };
-      } else if (frame < 520) {
-        activeLevel = {
-          key: 'val',
-          name: 'VAL SUPPORT',
-          label: 'VAL: ₹141.77 (SUPPORT)',
-          price: parseNum(levels.val),
-          bottom: valBottom,
-          color: '#FE6B3D',
-          context: 'DYNAMIC SUPPORT (BELOW LIVE)',
-        };
-      } else {
-        activeLevel = {
-          key: 'd20',
-          name: '20 DEMA',
-          label: '20 DEMA: ₹155.50 (TARGET 1)',
-          price: parseNum(levels.d20),
-          bottom: d20Bottom,
-          color: '#10B981',
-          context: 'UPSIDE TARGET 1 (ABOVE LIVE)',
-        };
-      }
-    } else if (phase === 1) {
-      if (frame < 910) {
-        activeLevel = {
-          key: 'val',
-          name: 'VAL FLOOR',
-          label: 'VAL: ₹141.77 (DEMAND FLOOR)',
-          price: parseNum(levels.val),
-          bottom: valBottom,
-          color: '#FE6B3D',
-          context: 'VALUE AREA LOW ACCUMULATION FLOOR',
-        };
-      } else if (frame < 1110) {
-        activeLevel = {
-          key: 'val',
-          name: 'INVALIDATION',
-          label: 'VAL: ₹141.77 (STRICT FLOOR)',
-          price: parseNum(levels.val),
-          bottom: valBottom,
-          color: '#FE6B3D',
-          context: 'CRUCIAL INVALIDATION SUPPORT FLOOR',
-        };
-      } else {
-        isVolumeActive = true;
-        activeLevel = {
-          key: 'val_volume',
-          name: '189.98M DEMAND',
-          label: '189.98M VOL DEMAND',
-          price: parseNum(levels.val),
-          bottom: valBottom,
-          color: '#F2CF1D',
-          context: '189.98M INSTITUTIONAL ACCUMULATION DEMAND',
-        };
-      }
-    } else if (phase === 2) {
-      activeLevel = {
-        key: 'd20',
-        name: '20 DEMA',
-        label: '20 DEMA (TARGET 1)',
-        price: parseNum(levels.d20),
-        bottom: d20Bottom,
-        color: '#10B981',
-        context: 'IMMEDIATE OVERHEAD HURDLE / TARGET 1',
-      };
-    } else if (phase === 3) {
-      activeLevel = {
-        key: 'd50',
-        name: '50 DEMA',
-        label: '50 DEMA (HURDLE)',
-        price: parseNum(levels.d50),
-        bottom: d50Bottom,
-        color: '#00E5FF',
-        context: 'SECONDARY INFLECTION HURDLE',
-      };
-    } else if (phase === 4) {
-      if (frame < 2850) {
-        activeLevel = {
-          key: 'poc',
-          name: 'POC',
-          label: 'POC: ₹176.84 (TARGET 2)',
-          price: parseNum(levels.poc),
-          bottom: pocBottom,
-          color: '#10B981',
-          context: 'HEAVY VOLUME POINT OF CONTROL NODE',
-        };
-      } else {
-        activeLevel = {
-          key: 'vah',
-          name: 'VAH',
-          label: 'VAH: ₹181.85 (CEILING)',
-          price: parseNum(levels.vah),
-          bottom: vahBottom,
-          color: '#10B981',
-          context: 'VALUE AREA HIGH SUPPLY CEILING',
-        };
-      }
-    } else if (phase === 5) {
-      if (frame < 3400) {
-        activeLevel = {
-          key: 'd100',
-          name: '100 DEMA',
-          label: '100 DEMA',
-          price: parseNum(levels.d100),
-          bottom: d100Bottom,
-          color: '#10B981',
-          context: '100-DAY EXPONENTIAL AVERAGE',
-        };
-      } else if (frame < 3650) {
-        activeLevel = {
-          key: 'd200',
-          name: '200 DEMA',
-          label: '200 DEMA (MACRO)',
-          price: parseNum(levels.d200),
-          bottom: d200Bottom,
-          color: '#10B981',
-          context: '200-DAY TREND REVERSAL AVERAGE',
-        };
-      } else if (frame < 3900) {
-        activeLevel = {
-          key: 'buy',
-          name: 'BUY PRICE',
-          label: 'BUY PRICE ₹216.78',
-          price: parseNum(levels.buy || 216.78),
-          bottom: customBottom.buy ?? d200Bottom,
-          color: '#10B981',
-          context: 'INSTITUTIONAL BUY PRICE ANCHOR',
-        };
-      } else {
-        activeLevel = {
-          key: 'val_stop',
-          name: 'RISK FLOOR',
-          label: 'VAL: ₹141.77 (RISK FLOOR)',
-          price: parseNum(levels.val),
-          bottom: valBottom,
-          color: '#FE6B3D',
-          context: 'STRICT RISK MANAGEMENT FLOOR',
-        };
-      }
-    }
-  } else if (phase === 0) {
-    if (frame < 360) {
-      activeLevel = {
-        key: 'cmp',
-        name: 'LIVE CMP',
-        label: 'LIVE CMP',
-        price: parseNum(levels.cmp),
-        bottom: cmpBottom,
-        color: '#10B981',
-        context: 'CURRENT MARKET PIVOT',
-      };
-    } else if (frame < 520) {
-      activeLevel = {
-        key: 'poc',
-        name: 'POC',
-        label: 'POC (SUPPORT)',
-        price: parseNum(levels.poc),
-        bottom: pocBottom,
-        color: '#F2CF1D',
-        context: 'DYNAMIC SUPPORT (BELOW LIVE)',
-      };
-    } else {
-      activeLevel = {
-        key: 'target1',
-        name: 'TARGET 1',
-        label: 'TARGET 1 (RESISTANCE)',
-        price: parseNum(levels.target1 || 414.0),
-        bottom: target1Bottom,
-        color: '#10B981',
-        context: 'UPSIDE RESISTANCE (ABOVE LIVE)',
-      };
-    }
-  } else if (phase === 1) {
-    if (frame < 910) {
-      activeLevel = {
-        key: 'poc',
-        name: 'POC',
-        label: 'POC',
-        price: parseNum(levels.poc),
-        bottom: pocBottom,
-        color: '#F2CF1D',
-        context: 'MONTHLY POINT OF CONTROL',
-      };
-    } else if (frame < 1110) {
-      activeLevel = {
-        key: 'val',
-        name: 'VAL',
-        label: 'VAL (VALUE AREA LOW)',
-        price: parseNum(levels.val),
-        bottom: valBottom,
-        color: '#EF4444',
-        context: 'VALUE AREA LOW ACCUMULATION FLOOR',
-      };
-    } else {
-      isVolumeActive = true;
-      activeLevel = {
-        key: 'val_volume',
-        name: 'VOLUME DEMAND',
-        label: '16.01M VOL DEMAND',
-        price: parseNum(levels.poc),
-        bottom: pocBottom,
-        color: '#F2CF1D',
-        context: '16.01M INSTITUTIONAL ACCUMULATION CLUSTER',
-      };
-    }
-  } else if (phase === 2) {
-    activeLevel = {
-      name: '20 DEMA',
+  if (phase === 0) {
+    phaseSupportLevel = {
+      name: '20 DEMA SUPPORT',
       label: '20 DEMA',
-      price: parseNum(levels.d20),
+      price: levels.d20,
       bottom: d20Bottom,
+      color: '#FE6B3D',
+      context: 'DYNAMIC SUPPORT (BELOW LIVE)',
+    };
+    phaseTargetLevel = {
+      name: 'TARGET 1',
+      label: 'TARGET 1',
+      price: levels.target1,
+      bottom: target1Bottom,
       color: '#10B981',
-      context: 'RECLAIMED DYNAMIC SUPPORT',
+      context: 'UPSIDE TARGET (ABOVE LIVE)',
+    };
+  } else if (phase === 1) {
+    phaseSupportLevel = {
+      name: 'POC ACCUMULATION',
+      label: 'POC',
+      price: levels.poc,
+      bottom: pocBottom,
+      color: '#F2CF1D',
+      context: 'MONTHLY POINT OF CONTROL DEMAND FLOOR',
+    };
+  } else if (phase === 2) {
+    phaseSupportLevel = {
+      name: '20 DEMA SUPPORT',
+      label: '20 DEMA',
+      price: levels.d20,
+      bottom: d20Bottom,
+      color: '#FE6B3D',
+      context: 'PRIMARY DYNAMIC CUSHION',
     };
   } else if (phase === 3) {
-    const isVahBreakout = parseNum(levels.cmp) >= parseNum(levels.vah);
-    activeLevel = isVahBreakout
-      ? {
-        name: 'VAH',
-        label: 'VAH',
-        price: parseNum(levels.vah),
-        bottom: vahBottom,
-        color: '#00E5FF',
-        context: 'MONTHLY VAH BREAKOUT LEVEL',
-      }
-      : {
-        name: '50 DEMA',
-        label: '50 DEMA',
-        price: parseNum(levels.d50),
-        bottom: d50Bottom,
-        color: '#00E5FF',
-        context: 'CRITICAL INFLECTION HURDLE',
-      };
-  } else if (phase === 4) {
-    activeLevel = {
-      name: 'VAH',
+    phaseTargetLevel = {
+      name: 'VALUE AREA HIGH',
       label: 'VAH',
-      price: parseNum(levels.vah),
+      price: levels.vah,
       bottom: vahBottom,
-      color: '#22D3EE',
-      context: 'PRIMARY EXPANSION TARGET',
+      color: '#00E5FF',
+      context: 'VALUE AREA HIGH HURDLE / BREAKOUT',
+    };
+  } else if (phase === 4) {
+    phaseTargetLevel = {
+      name: 'EXPANSION TARGET 1',
+      label: 'TARGET 1',
+      price: levels.target1,
+      bottom: target1Bottom,
+      color: '#10B981',
+      context: 'PRIMARY BREAKOUT TARGET',
     };
   } else if (phase === 5) {
-    activeLevel = {
-      name: '200 DEMA',
-      label: '200 DEMA',
-      price: parseNum(levels.d200),
-      bottom: d200Bottom,
-      color: '#FF3366',
-      context: 'TREND REVERSAL GATEWAY',
+    phaseSupportLevel = {
+      name: 'TRAILING STOP',
+      label: '200 DEMA STOP',
+      price: levels.stop,
+      bottom: stopBottom,
+      color: '#EF4444',
+      context: 'MACRO CAPITAL PROTECTION FLOOR',
     };
   }
 
-  const livePriceVal = parseNum(levels.cmp);
-  const isLevelBelow = activeLevel ? activeLevel.price < livePriceVal : true;
-  const levelDiff = activeLevel ? Math.abs(livePriceVal - activeLevel.price) : 0;
-  const levelPct = activeLevel && livePriceVal > 0 ? (levelDiff / livePriceVal) * 100 : 0;
-  const arrowColor = isLevelBelow ? '#FE6B3D' : '#10B981';
+  // Helper to render an SVG directional arrow with delta pill badge
+  const renderArrow = ({
+    x1 = 500,
+    bottom1 = cmpBottom,
+    x2 = 760,
+    bottom2,
+    isBelow = null,
+    label = '',
+    price = 0,
+    color = null,
+    badgeText = '',
+    pulseSonar = false,
+  }) => {
+    // Dynamic determination of whether the target level is below or above CMP
+    const isLevelBelow = isBelow !== null ? isBelow : (bottom2 < bottom1);
+    const arrowColor = color || (isLevelBelow ? '#FE6B3D' : '#10B981');
+    const Y_live = 600 * (1 - bottom1 / 100);
+    const Y_level = 600 * (1 - bottom2 / 100);
+    const diff = Math.abs(levels.cmp - price);
+    const pct = levels.cmp > 0 ? (diff / levels.cmp) * 100 : 0;
+    const deltaX = x1 + (x2 - x1) * 0.45;
+    const deltaY = Y_live + (Y_level - Y_live) * 0.45;
+
+    return (
+      <React.Fragment key={`${label}-${price}`}>
+        {/* Precision Target Reticle at Target Point */}
+        <div
+          style={{
+            position: 'absolute',
+            left: `${(x2 / 1000) * 100}%`,
+            bottom: `${bottom2}%`,
+            transform: 'translate(-50%, 50%)',
+            pointerEvents: 'none',
+            zIndex: 34,
+          }}
+        >
+          {/* Target Reticle Outer Ring */}
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              width: 26,
+              height: 26,
+              borderRadius: '50%',
+              border: `2px dashed ${arrowColor}`,
+              transform: 'translate(-50%, -50%)',
+              boxShadow: `0 0 12px ${arrowColor}80`,
+            }}
+          />
+          {/* Target Reticle Center Pip */}
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              transform: 'translate(-50%, -50%)',
+              width: 8,
+              height: 8,
+              borderRadius: '50%',
+              backgroundColor: '#FFFFFF',
+              boxShadow: `0 0 8px #FFFFFF, 0 0 14px ${arrowColor}`,
+            }}
+          />
+        </div>
+
+        {/* Level Price Badge Directly Over Target Reticle */}
+        <div
+          style={{
+            position: 'absolute',
+            left: `${(x2 / 1000) * 100}%`,
+            bottom: `${bottom2}%`,
+            transform: 'translate(-50%, -100%) translateY(-14px)',
+            backgroundColor: 'rgba(18, 20, 23, 0.96)',
+            border: `2px solid ${arrowColor}`,
+            borderRadius: 8,
+            padding: '4px 12px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            boxShadow: `0 6px 20px rgba(0,0,0,0.85), 0 0 16px ${arrowColor}66`,
+            whiteSpace: 'nowrap',
+            zIndex: 36,
+            pointerEvents: 'none',
+          }}
+        >
+          <span style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 900, color: arrowColor, letterSpacing: 0.5 }}>
+            ◈ {label}
+          </span>
+          <span style={{ fontFamily: FONTS.mono, fontSize: 14, fontWeight: 900, color: '#FFFFFF', letterSpacing: 0.5 }}>
+            ₹{fmtPrice(price)}
+          </span>
+        </div>
+
+        {/* SVG Directional Line with Marker Arrow */}
+        <svg
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            pointerEvents: 'none',
+            zIndex: 33,
+          }}
+          viewBox="0 0 1000 600"
+          preserveAspectRatio="none"
+        >
+          {/* Level Guide Trace across right open area */}
+          <line
+            x1={x1}
+            y1={Y_level}
+            x2={970}
+            y2={Y_level}
+            stroke={arrowColor}
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            strokeOpacity="0.55"
+          />
+
+          {/* Directional Arrow: Starts at Live Price (x1, Y_live) -> points to target (x2, Y_level) */}
+          <line
+            x1={x1}
+            y1={Y_live}
+            x2={x2}
+            y2={Y_level}
+            stroke={arrowColor}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            markerEnd={isLevelBelow ? 'url(#arrow-red-point)' : 'url(#arrow-green-point)'}
+            style={{
+              filter: `drop-shadow(0 0 8px ${arrowColor})`,
+            }}
+          />
+        </svg>
+
+        {/* Delta Pill Badge Along Arrow Vector */}
+        <div
+          style={{
+            position: 'absolute',
+            left: `${(deltaX / 1000) * 100}%`,
+            top: `${(deltaY / 600) * 100}%`,
+            transform: 'translate(-50%, -50%)',
+            backgroundColor: 'rgba(18, 20, 23, 0.96)',
+            border: `1.5px solid ${arrowColor}`,
+            borderRadius: 6,
+            padding: '4px 10px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 6,
+            boxShadow: `0 4px 16px rgba(0,0,0,0.85), 0 0 12px ${isLevelBelow ? 'rgba(254,107,61,0.45)' : 'rgba(16,185,129,0.45)'}`,
+            zIndex: 35,
+            whiteSpace: 'nowrap',
+            pointerEvents: 'none',
+          }}
+        >
+          <span style={{ fontSize: 13, fontWeight: 900, color: arrowColor }}>
+            {isLevelBelow ? '↘ DOWN' : '↗ UP'}
+          </span>
+          <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 900, color: '#FFFFFF' }}>
+            {isLevelBelow ? `-₹${fmtPrice(diff)}` : `+₹${fmtPrice(diff)}`} ({pct.toFixed(2)}%)
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: 10,
+              fontWeight: 800,
+              color: arrowColor,
+              backgroundColor: isLevelBelow ? 'rgba(254,107,61,0.18)' : 'rgba(16,185,129,0.18)',
+              padding: '2px 5px',
+              borderRadius: 4,
+            }}
+          >
+            {badgeText || (isLevelBelow ? 'SUPPORT' : 'TARGET')}
+          </span>
+        </div>
+      </React.Fragment>
+    );
+  };
 
   return (
     <AbsoluteFill
@@ -668,6 +693,34 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
           zIndex: 2,
         }}
       />
+
+      {/* SVG Global Arrowhead Definitions */}
+      <svg style={{ position: 'absolute', width: 0, height: 0 }}>
+        <defs>
+          <marker
+            id="arrow-green-point"
+            viewBox="0 0 14 14"
+            refX="12"
+            refY="7"
+            markerWidth="10"
+            markerHeight="10"
+            orient="auto"
+          >
+            <path d="M 1 2 L 13 7 L 1 12 Z" fill="#10B981" />
+          </marker>
+          <marker
+            id="arrow-red-point"
+            viewBox="0 0 14 14"
+            refX="12"
+            refY="7"
+            markerWidth="10"
+            markerHeight="10"
+            orient="auto"
+          >
+            <path d="M 1 2 L 13 7 L 1 12 Z" fill="#FE6B3D" />
+          </marker>
+        </defs>
+      </svg>
 
       {/* 2. TOP INSTITUTIONAL TELEMETRY HEADER STRAP */}
       {showHud && (
@@ -741,9 +794,10 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
               <div
                 style={{
                   fontFamily: FONTS.mono,
-                  fontSize: 11,
+                  fontSize: 10,
+                  fontWeight: 800,
                   color: COLORS.accent,
-                  letterSpacing: '0.06em',
+                  letterSpacing: '0.12em',
                 }}
               >
                 DAILY SUPPORT / RESISTANCE & TARGET MASTERCLASS
@@ -751,61 +805,56 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
             </div>
           </div>
 
-          {/* Golden Law Pill (Center) */}
+          {/* Core Trading Law Banner */}
           <div
             style={{
-              backgroundColor: 'rgba(9, 13, 20, 0.92)',
-              border: '1.5px solid rgba(242, 207, 29, 0.65)',
-              borderRadius: 20,
-              padding: '6px 20px',
-              fontFamily: FONTS.mono,
-              fontSize: 12,
-              fontWeight: 800,
-              color: '#F2CF1D',
-              letterSpacing: '0.08em',
-              boxShadow: '0 0 16px rgba(242, 207, 29, 0.25)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 16,
             }}
           >
-            RULE: BELOW CMP = SUPPORT | ABOVE CMP = TARGET & RESISTANCE
-          </div>
-
-          {/* Right Live Quote & Status */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <div
               style={{
-                position: 'relative',
-                padding: 2,
-                borderRadius: 10,
-                background: `conic-gradient(from ${borderRotateDeg}deg, #10B981, #22D3EE, #F2CF1D, #10B981)`,
-                boxShadow: '0 0 16px rgba(16, 185, 129, 0.35)',
+                backgroundColor: 'rgba(242, 207, 29, 0.12)',
+                border: '1px solid rgba(242, 207, 29, 0.35)',
+                borderRadius: 6,
+                padding: '4px 12px',
+                fontFamily: FONTS.mono,
+                fontSize: 11,
+                fontWeight: 900,
+                color: '#F2CF1D',
+                letterSpacing: '0.06em',
               }}
             >
-              <div
+              RULE: BELOW CMP = SUPPORT (RED) | ABOVE CMP = TARGET (GREEN)
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                border: '1px solid #10B981',
+                padding: '4px 12px',
+                borderRadius: 6,
+              }}
+            >
+              <span
                 style={{
-                  backgroundColor: 'rgba(9, 13, 20, 0.96)',
-                  padding: '6px 14px',
-                  borderRadius: 8,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
+                  width: 7,
+                  height: 7,
+                  borderRadius: '50%',
+                  backgroundColor: COLORS.bullish,
+                  boxShadow: '0 0 6px #10B981',
                 }}
-              >
-                <span
-                  style={{
-                    width: 7,
-                    height: 7,
-                    borderRadius: '50%',
-                    backgroundColor: COLORS.bullish,
-                    boxShadow: '0 0 6px #10B981',
-                  }}
-                />
-                <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: '#FFFFFF' }}>
-                  ₹{fmtPrice(levels.cmp)}
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700, color: COLORS.accent }}>
-                  ACT {phase + 1} / 6
-                </span>
-              </div>
+              />
+              <span style={{ fontFamily: FONTS.mono, fontSize: 15, fontWeight: 800, color: '#FFFFFF' }}>
+                ₹{fmtPrice(levels.cmp)}
+              </span>
+              <span style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700, color: COLORS.accent }}>
+                ACT {phase + 1} / 6
+              </span>
             </div>
 
             <div
@@ -877,7 +926,7 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
               transition: 'transform 0.05s linear',
             }}
           >
-            {/* Chart Image */}
+            {/* Dark Chart Image */}
             <Img
               src={staticFile(chartImg)}
               style={{
@@ -934,92 +983,91 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
               </div>
             </div>
 
-            {/* LIVE PRICE EXPANDING SONAR PULSE & PRICE DISPLAY (AT CANDLE TIP X=50.5%) */}
+            {/* LIVE PRICE EXPANDING SONAR RADAR BEACON (AT EXACT CANDLE CENTER X=50.0%, Y=cmpBottom) */}
             <div
               style={{
                 position: 'absolute',
-                left: '50.5%',
+                left: '50.0%',
                 bottom: `${cmpBottom}%`,
                 transform: 'translate(-50%, 50%)',
                 pointerEvents: 'none',
                 zIndex: 32,
               }}
             >
+              {/* Outer expanding sonar wave */}
               <div
                 style={{
                   position: 'absolute',
                   left: '50%',
                   top: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  width: 12,
-                  height: 12,
+                  width: 56,
+                  height: 56,
                   borderRadius: '50%',
-                  backgroundColor: '#FFFFFF',
-                  boxShadow: '0 0 10px #FFFFFF, 0 0 20px #10B981',
+                  border: '2px solid #10B981',
+                  transform: `translate(-50%, -50%) scale(${pingScale * 1.6})`,
+                  opacity: pingOpacity * 0.7,
+                  boxShadow: '0 0 18px #10B981',
                 }}
               />
+              {/* Inner primary sonar ping */}
               <div
                 style={{
                   position: 'absolute',
                   left: '50%',
                   top: '50%',
-                  transform: 'translate(-50%, -50%)',
                   width: 32,
                   height: 32,
                   borderRadius: '50%',
                   border: '2.5px solid #10B981',
                   transform: `translate(-50%, -50%) scale(${pingScale})`,
                   opacity: pingOpacity,
-                  boxShadow: '0 0 16px #10B981',
+                  boxShadow: '0 0 14px #10B981',
+                }}
+              />
+              {/* Solid White/Emerald CMP Beacon Core */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: '50%',
+                  top: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: 14,
+                  height: 14,
+                  borderRadius: '50%',
+                  backgroundColor: '#FFFFFF',
+                  boxShadow: '0 0 10px #FFFFFF, 0 0 20px #10B981',
                 }}
               />
             </div>
 
-            {/* PRICE SHOWN NEAR BEEPING SONAR AT CANDLE TIP */}
+            {/* CANDLE TIP LIVE BADGE ANCHORED ABOVE CMP */}
             <div
               style={{
                 position: 'absolute',
-                left: '50.5%',
+                left: '50.0%',
                 bottom: `${cmpBottom}%`,
                 transform: 'translate(-50%, -100%) translateY(-14px)',
                 backgroundColor: 'rgba(18, 20, 23, 0.96)',
-                border: '2px solid #10B981',
-                borderRadius: 7,
-                padding: '4px 10px',
+                border: '1.5px solid #10B981',
+                borderRadius: 6,
+                padding: '2px 8px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
-                boxShadow: '0 6px 18px rgba(0,0,0,0.85), 0 0 14px rgba(16, 185, 129, 0.5)',
-                zIndex: 35,
-                pointerEvents: 'none',
+                boxShadow: '0 4px 14px rgba(0,0,0,0.8), 0 0 12px rgba(16, 185, 129, 0.35)',
                 whiteSpace: 'nowrap',
+                zIndex: 32,
+                pointerEvents: 'none',
               }}
             >
-              <div
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: '50%',
-                  backgroundColor: '#10B981',
-                  boxShadow: '0 0 8px #10B981',
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: FONTS.mono,
-                  fontSize: 14,
-                  fontWeight: 900,
-                  color: '#FFFFFF',
-                  letterSpacing: 0.5,
-                }}
-              >
+              <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#FFFFFF' }}>
                 ₹{fmtPrice(levels.cmp)}
               </span>
               <span
                 style={{
                   fontFamily: FONTS.mono,
-                  fontSize: 10,
-                  fontWeight: 800,
+                  fontSize: 9,
+                  fontWeight: 900,
                   color: '#10B981',
                   backgroundColor: 'rgba(16, 185, 129, 0.18)',
                   padding: '1px 5px',
@@ -1030,238 +1078,59 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
               </span>
             </div>
 
-            {/* ACTIVE TALKING LEVEL: RADAR BEEPING SONAR, PRICE OVER IT & DIRECTIONAL ARROW FROM LIVE PRICE */}
-            {activeLevel && (() => {
-              const Y_live = 600 * (1 - cmpBottom / 100);
-              const Y_level = 600 * (1 - activeLevel.bottom / 100);
-              const x1 = 505; // Starts at Live Candle Tip
-              const y1 = Y_live;
-              const dy = Y_level - Y_live;
-              const absDy = Math.abs(dy);
+            {/* =========================================================
+                DIRECTIONAL TARGET ARROWS & LEVEL HIGHLIGHTS PER PHASE
+                ALL TARGETS MAPPED DIRECTLY FROM LIVE CMP (X=500, Y=cmpBottom)
+                ========================================================= */}
 
-              // Target level sonar dynamically positioned in right open chart canvas (clean spacing >= 710)
-              const x2 = Math.min(830, Math.max(710, 505 + Math.max(160, absDy * 1.10)));
-              const y2 = Y_level;
+            {/* PHASE 0: DUAL DIRECTIONAL ARROWS (SUPPORT DOWN RED + TARGET UP GREEN) */}
+            {phase === 0 && (
+              <>
+                {/* Downward Red Arrow to Primary Dynamic Support (Strictly below CMP) */}
+                {renderArrow({
+                  x1: 500,
+                  bottom1: cmpBottom,
+                  x2: 740,
+                  bottom2: d20Bottom < cmpBottom ? d20Bottom : (d50Bottom < cmpBottom ? d50Bottom : valBottom),
+                  isBelow: true,
+                  label: d20Bottom < cmpBottom ? '20 DEMA SUPPORT' : (d50Bottom < cmpBottom ? '50 DEMA SUPPORT' : 'VAL SUPPORT'),
+                  price: d20Bottom < cmpBottom ? levels.d20 : (d50Bottom < cmpBottom ? levels.d50 : levels.val),
+                  color: '#FE6B3D',
+                  badgeText: 'DYNAMIC SUPPORT',
+                })}
 
-              // Position delta badge at 40% along the arrow vector to guarantee zero collision
-              const X_delta = x1 + (x2 - x1) * 0.40;
-              const Y_delta = y1 + (y2 - y1) * 0.40;
+                {/* Upward Green Arrow to Target 1 (Mapped from CMP) */}
+                {renderArrow({
+                  x1: 500,
+                  bottom1: cmpBottom,
+                  x2: 740,
+                  bottom2: target1Bottom,
+                  isBelow: false,
+                  label: 'TARGET 1',
+                  price: levels.target1,
+                  color: '#10B981',
+                  badgeText: 'UPSIDE TARGET',
+                })}
+              </>
+            )}
 
-              return (
-                <>
-                  {/* 1. ACTIVE LEVEL RADAR BEEPING SONAR AT (x2, y2) */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: `${(x2 / 1000) * 100}%`,
-                      bottom: `${activeLevel.bottom}%`,
-                      transform: 'translate(-50%, 50%)',
-                      pointerEvents: 'none',
-                      zIndex: 34,
-                    }}
-                  >
-                    {/* Radar Ripple Ring 1 */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        left: '50%',
-                        top: '50%',
-                        width: 36,
-                        height: 36,
-                        borderRadius: '50%',
-                        border: `2.5px solid ${activeLevel.color}`,
-                        transform: `translate(-50%, -50%) scale(${pingScale})`,
-                        opacity: pingOpacity,
-                        boxShadow: `0 0 16px ${activeLevel.color}`,
-                      }}
-                    />
-                    {/* Radar Ripple Ring 2 */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        left: '50%',
-                        top: '50%',
-                        width: 18,
-                        height: 18,
-                        borderRadius: '50%',
-                        border: `1.5px solid ${activeLevel.color}`,
-                        transform: `translate(-50%, -50%) scale(${pingScale * 0.6})`,
-                        opacity: pingOpacity * 0.8,
-                      }}
-                    />
-                    {/* Center Core Radar Ping */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        left: '50%',
-                        top: '50%',
-                        transform: 'translate(-50%, -50%)',
-                        width: 12,
-                        height: 12,
-                        borderRadius: '50%',
-                        backgroundColor: '#FFFFFF',
-                        boxShadow: `0 0 10px #FFFFFF, 0 0 20px ${activeLevel.color}`,
-                      }}
-                    />
-                  </div>
-
-                  {/* 2. PRICE BADGE DIRECTLY OVER ACTIVE LEVEL RADAR BEEPING */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: `${(x2 / 1000) * 100}%`,
-                      bottom: `${activeLevel.bottom}%`,
-                      transform: 'translate(-50%, -100%) translateY(-18px)',
-                      backgroundColor: 'rgba(18, 20, 23, 0.96)',
-                      border: `2px solid ${activeLevel.color}`,
-                      borderRadius: 8,
-                      padding: '4px 12px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                      boxShadow: `0 6px 20px rgba(0,0,0,0.85), 0 0 16px ${activeLevel.color}66`,
-                      whiteSpace: 'nowrap',
-                      zIndex: 36,
-                      pointerEvents: 'none',
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: FONTS.mono,
-                        fontSize: 11,
-                        fontWeight: 900,
-                        color: activeLevel.color,
-                        letterSpacing: 0.5,
-                      }}
-                    >
-                      ◈ {activeLevel.label}
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: FONTS.mono,
-                        fontSize: 14,
-                        fontWeight: 900,
-                        color: '#FFFFFF',
-                        letterSpacing: 0.5,
-                      }}
-                    >
-                      ₹{fmtPrice(activeLevel.price)}
-                    </span>
-                  </div>
-
-                  {/* 3. SVG DIRECTIONAL ARROW: DEFINED STRICTLY FROM LIVE PRICE */}
-                  <svg
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      width: '100%',
-                      height: '100%',
-                      pointerEvents: 'none',
-                      zIndex: 33,
-                    }}
-                    viewBox="0 0 1000 600"
-                    preserveAspectRatio="none"
-                  >
-                    <defs>
-                      <marker
-                        id="arrow-green-point"
-                        viewBox="0 0 14 14"
-                        refX="12"
-                        refY="7"
-                        markerWidth="10"
-                        markerHeight="10"
-                        orient="auto"
-                      >
-                        <path d="M 1 2 L 13 7 L 1 12 Z" fill="#10B981" />
-                      </marker>
-                      <marker
-                        id="arrow-red-point"
-                        viewBox="0 0 14 14"
-                        refX="12"
-                        refY="7"
-                        markerWidth="10"
-                        markerHeight="10"
-                        orient="auto"
-                      >
-                        <path d="M 1 2 L 13 7 L 1 12 Z" fill="#FE6B3D" />
-                      </marker>
-                    </defs>
-
-                    {/* Level Guide Trace across right open area */}
-                    <line
-                      x1={480}
-                      y1={y2}
-                      x2={960}
-                      y2={y2}
-                      stroke={activeLevel.color}
-                      strokeWidth="1.2"
-                      strokeDasharray="4 4"
-                      strokeOpacity="0.45"
-                    />
-
-                    {/* Directional Arrow: Starts at Live Price (x1, y1) -> points to target (x2, y2) */}
-                    <line
-                      x1={x1}
-                      y1={y1}
-                      x2={x2}
-                      y2={y2}
-                      stroke={arrowColor}
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      markerEnd={isLevelBelow ? 'url(#arrow-red-point)' : 'url(#arrow-green-point)'}
-                      style={{
-                        filter: `drop-shadow(0 0 8px ${arrowColor})`,
-                      }}
-                    />
-                  </svg>
-
-                  {/* 4. DELTA PILL BADGE ALONG ARROW (DOWN FOR RED / UP FOR GREEN) */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: `${(X_delta / 1000) * 100}%`,
-                      top: `${(Y_delta / 600) * 100}%`,
-                      transform: 'translate(-50%, -50%)',
-                      backgroundColor: 'rgba(18, 20, 23, 0.96)',
-                      border: `1.5px solid ${arrowColor}`,
-                      borderRadius: 6,
-                      padding: '4px 10px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      boxShadow: `0 4px 16px rgba(0,0,0,0.85), 0 0 12px ${isLevelBelow ? 'rgba(254,107,61,0.45)' : 'rgba(16,185,129,0.45)'}`,
-                      zIndex: 35,
-                      whiteSpace: 'nowrap',
-                      pointerEvents: 'none',
-                    }}
-                  >
-                    <span style={{ fontSize: 13, fontWeight: 900, color: arrowColor }}>
-                      {isLevelBelow ? '↘ DOWN' : '↗ UP'}
-                    </span>
-                    <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 900, color: '#FFFFFF' }}>
-                      {isLevelBelow ? `-₹${fmtPrice(levelDiff)}` : `+₹${fmtPrice(levelDiff)}`} ({levelPct.toFixed(2)}%)
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: FONTS.mono,
-                        fontSize: 10,
-                        fontWeight: 800,
-                        color: arrowColor,
-                        backgroundColor: isLevelBelow ? 'rgba(254,107,61,0.18)' : 'rgba(16,185,129,0.18)',
-                        padding: '2px 5px',
-                        borderRadius: 4,
-                      }}
-                    >
-                      {isLevelBelow ? 'BELOW LIVE' : 'ABOVE LIVE'}
-                    </span>
-                  </div>
-                </>
-              );
-            })()}
-
-            {/* PHASE 1: POC & VAL ACCUMULATION FLOOR */}
+            {/* PHASE 1: POC ACCUMULATION & VALUE AREA LOW + VOLUME SURGE */}
             {phase === 1 && (
               <>
+                {/* Downward Arrow to POC Base (or VAL if POC equals CMP) */}
+                {renderArrow({
+                  x1: 500,
+                  bottom1: cmpBottom,
+                  x2: 760,
+                  bottom2: pocBottom < cmpBottom ? pocBottom : (valBottom < cmpBottom ? valBottom : pocBottom),
+                  isBelow: true,
+                  label: pocBottom < cmpBottom ? 'MONTHLY POC' : 'VAL DEMAND FLOOR',
+                  price: pocBottom < cmpBottom ? levels.poc : levels.val,
+                  color: '#F2CF1D',
+                  badgeText: 'ACCUMULATION BASE',
+                })}
+
+                {/* Glowing Laser Lines for POC and VAL */}
                 <div
                   style={{
                     position: 'absolute',
@@ -1270,26 +1139,11 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
                     bottom: `${pocBottom}%`,
                     height: 4.5,
                     backgroundColor: '#F2CF1D',
-                    boxShadow: '0 0 16px #F2CF1D, 0 0 35px #F2CF1D, 0 0 80px rgba(242, 207, 29, 0.8)',
+                    boxShadow: '0 0 16px #F2CF1D, 0 0 35px #F2CF1D',
                     zIndex: 25,
                     clipPath: `inset(0 ${100 - sweepProgress * 100}% 0 0)`,
                   }}
                 >
-                  {sweepProgress < 1 && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        left: `${sweepProgress * 100}%`,
-                        top: '50%',
-                        transform: 'translate(-50%, -50%)',
-                        width: 18,
-                        height: 18,
-                        borderRadius: '50%',
-                        backgroundColor: '#FFFFFF',
-                        boxShadow: '0 0 20px #FFFFFF, 0 0 35px #F2CF1D',
-                      }}
-                    />
-                  )}
                   <div
                     style={{
                       position: 'absolute',
@@ -1304,7 +1158,7 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
                       borderRadius: 6,
                     }}
                   >
-                    ★ POC: ₹{fmtPrice(levels.poc)} [INSTITUTIONAL ACCUMULATION FLOOR]
+                    ★ POC: ₹{fmtPrice(levels.poc)} [MONTHLY POINT OF CONTROL]
                   </div>
                 </div>
 
@@ -1335,227 +1189,235 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
                       borderRadius: 5,
                     }}
                   >
-                    VAL: ₹{fmtPrice(levels.val)} [VALUE AREA LOW]
+                    VAL: ₹{fmtPrice(levels.val)} [VALUE AREA LOW DEMAND FLOOR]
+                  </div>
+                </div>
+
+                {/* Prominent Session Volume Surge Overlay at Chart Bottom */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: 16,
+                    left: 20,
+                    backgroundColor: 'rgba(12, 16, 24, 0.95)',
+                    border: '1.5px solid #F2CF1D',
+                    borderRadius: 8,
+                    padding: '8px 18px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 12,
+                    zIndex: 35,
+                    boxShadow: '0 6px 24px rgba(0,0,0,0.85), 0 0 18px rgba(242, 207, 29, 0.35)',
+                  }}
+                >
+                  <span style={{ fontSize: 20 }}>⚡</span>
+                  <div>
+                    <div style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#F2CF1D' }}>
+                      INSTITUTIONAL VOLUME SURGE: ₹{levels.turnover_cr} CRORE TURNOVER
+                    </div>
+                    <div style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700, color: '#A0AEC0' }}>
+                      HEAVY VOLUME ABSORPTION AT POC ₹{fmtPrice(levels.poc)} ABOVE VAL ₹{fmtPrice(levels.val)}
+                    </div>
                   </div>
                 </div>
               </>
             )}
 
-            {/* PHASE 2: 20 DEMA RECLAIMED SUPPORT */}
+            {/* PHASE 2: 20 DEMA DYNAMIC LEVEL */}
             {phase === 2 && (
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  bottom: `${d20Bottom}%`,
-                  height: 4.5,
-                  backgroundColor: '#10B981',
-                  boxShadow: '0 0 16px #10B981, 0 0 35px #10B981, 0 0 80px rgba(16, 185, 129, 0.8)',
-                  zIndex: 25,
-                  clipPath: `inset(0 ${100 - sweepProgress * 100}% 0 0)`,
-                }}
-              >
-                {sweepProgress < 1 && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: `${sweepProgress * 100}%`,
-                      top: '50%',
-                      transform: 'translate(-50%, -50%)',
-                      width: 18,
-                      height: 18,
-                      borderRadius: '50%',
-                      backgroundColor: '#FFFFFF',
-                      boxShadow: '0 0 20px #FFFFFF, 0 0 35px #10B981',
-                    }}
-                  />
-                )}
-                <div
-                  style={{
-                    position: 'absolute',
-                    right: 20,
-                    bottom: 8,
-                    backgroundColor: 'rgba(16, 185, 129, 0.98)',
-                    color: '#121417',
-                    fontFamily: FONTS.mono,
-                    fontSize: 12,
-                    fontWeight: 900,
-                    padding: '4px 12px',
-                    borderRadius: 6,
-                  }}
-                >
-                  ✔ DEMA 20: ₹{fmtPrice(levels.d20)} [RECLAIMED DYNAMIC SUPPORT]
-                </div>
-              </div>
-            )}
-
-            {/* PHASE 3: 50 DEMA INFLECTION HURDLE */}
-            {phase === 3 && (
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  bottom: `${d50Bottom}%`,
-                  height: 4.5,
-                  backgroundColor: '#00E5FF',
-                  boxShadow: '0 0 16px #00E5FF, 0 0 35px #00E5FF, 0 0 80px rgba(0, 229, 255, 0.8)',
-                  zIndex: 25,
-                  clipPath: `inset(0 ${100 - sweepProgress * 100}% 0 0)`,
-                }}
-              >
-                {sweepProgress < 1 && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: `${sweepProgress * 100}%`,
-                      top: '50%',
-                      transform: 'translate(-50%, -50%)',
-                      width: 18,
-                      height: 18,
-                      borderRadius: '50%',
-                      backgroundColor: '#FFFFFF',
-                      boxShadow: '0 0 20px #FFFFFF, 0 0 35px #00E5FF',
-                    }}
-                  />
-                )}
-                <div
-                  style={{
-                    position: 'absolute',
-                    right: 20,
-                    bottom: 8,
-                    backgroundColor: 'rgba(0, 229, 255, 0.98)',
-                    color: '#121417',
-                    fontFamily: FONTS.mono,
-                    fontSize: 12,
-                    fontWeight: 900,
-                    padding: '4px 12px',
-                    borderRadius: 6,
-                  }}
-                >
-                  ⚔ DEMA 50: ₹{fmtPrice(levels.d50)} [CRITICAL INFLECTION HURDLE]
-                </div>
-              </div>
-            )}
-
-            {/* PHASE 4: VAH TARGET CORRIDOR */}
-            {phase === 4 && (
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  bottom: `${vahBottom}%`,
-                  height: 4.5,
-                  backgroundColor: '#22D3EE',
-                  boxShadow: '0 0 16px #22D3EE, 0 0 35px #22D3EE, 0 0 80px rgba(34, 211, 238, 0.8)',
-                  zIndex: 25,
-                  clipPath: `inset(0 ${100 - sweepProgress * 100}% 0 0)`,
-                }}
-              >
-                {sweepProgress < 1 && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: `${sweepProgress * 100}%`,
-                      top: '50%',
-                      transform: 'translate(-50%, -50%)',
-                      width: 18,
-                      height: 18,
-                      borderRadius: '50%',
-                      backgroundColor: '#FFFFFF',
-                      boxShadow: '0 0 20px #FFFFFF, 0 0 35px #22D3EE',
-                    }}
-                  />
-                )}
-                <div
-                  style={{
-                    position: 'absolute',
-                    right: 20,
-                    bottom: 8,
-                    backgroundColor: 'rgba(34, 211, 238, 0.98)',
-                    color: '#121417',
-                    fontFamily: FONTS.mono,
-                    fontSize: 12,
-                    fontWeight: 900,
-                    padding: '4px 12px',
-                    borderRadius: 6,
-                  }}
-                >
-                  ↗ VAH: ₹{fmtPrice(levels.vah)} [PRIMARY EXPANSION TARGET]
-                </div>
-              </div>
-            )}
-
-            {/* PHASE 5: 100 & 200 DEMA MACRO REVERSAL */}
-            {phase === 5 && (
               <>
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: 0,
-                    right: 0,
-                    bottom: `${d100Bottom}%`,
-                    height: 3.5,
-                    backgroundColor: '#FFB800',
-                    boxShadow: '0 0 14px rgba(255, 184, 0, 0.8)',
-                    zIndex: 24,
-                    clipPath: `inset(0 ${100 - sweepProgress * 100}% 0 0)`,
-                  }}
-                >
-                  <div
-                    style={{
-                      position: 'absolute',
-                      right: 20,
-                      bottom: 7,
-                      backgroundColor: 'rgba(255, 184, 0, 0.95)',
-                      color: '#121417',
-                      fontFamily: FONTS.mono,
-                      fontSize: 11,
-                      fontWeight: 900,
-                      padding: '3px 10px',
-                      borderRadius: 5,
-                    }}
-                  >
-                    100 DEMA: ₹{fmtPrice(levels.d100)} [INTERMEDIATE TARGET]
-                  </div>
-                </div>
+                {/* Arrow to 20 DEMA (Mapped strictly from Live CMP) */}
+                {renderArrow({
+                  x1: 500,
+                  bottom1: cmpBottom,
+                  x2: 760,
+                  bottom2: d20Bottom,
+                  label: d20Bottom <= cmpBottom ? '20 DEMA SUPPORT' : '20 DEMA HURDLE',
+                  price: levels.d20,
+                  color: d20Bottom <= cmpBottom ? '#10B981' : '#FE6B3D',
+                  badgeText: d20Bottom <= cmpBottom ? 'DYNAMIC SUPPORT' : 'INFLECTION HURDLE',
+                })}
 
                 <div
                   style={{
                     position: 'absolute',
                     left: 0,
                     right: 0,
-                    bottom: `${d200Bottom}%`,
+                    bottom: `${d20Bottom}%`,
                     height: 4.5,
-                    backgroundColor: '#FF3366',
-                    boxShadow: '0 0 18px #FF3366, 0 0 38px #FF3366, 0 0 80px rgba(255, 51, 102, 0.8)',
+                    backgroundColor: '#10B981',
+                    boxShadow: '0 0 16px #10B981, 0 0 35px #10B981',
                     zIndex: 25,
                     clipPath: `inset(0 ${100 - sweepProgress * 100}% 0 0)`,
                   }}
                 >
-                  {sweepProgress < 1 && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        left: `${sweepProgress * 100}%`,
-                        top: '50%',
-                        transform: 'translate(-50%, -50%)',
-                        width: 18,
-                        height: 18,
-                        borderRadius: '50%',
-                        backgroundColor: '#FFFFFF',
-                        boxShadow: '0 0 20px #FFFFFF, 0 0 35px #FF3366',
-                      }}
-                    />
-                  )}
                   <div
                     style={{
                       position: 'absolute',
                       right: 20,
                       bottom: 8,
-                      backgroundColor: 'rgba(255, 51, 102, 0.98)',
+                      backgroundColor: 'rgba(16, 185, 129, 0.98)',
+                      color: '#121417',
+                      fontFamily: FONTS.mono,
+                      fontSize: 12,
+                      fontWeight: 900,
+                      padding: '4px 12px',
+                      borderRadius: 6,
+                    }}
+                  >
+                    ✔ 20 DEMA: ₹{fmtPrice(levels.d20)} [DYNAMIC TECHNICAL LEVEL]
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* PHASE 3: VALUE AREA HIGH BREAKOUT / HURDLE */}
+            {phase === 3 && (
+              <>
+                {/* Arrow to VAH Hurdle (Mapped strictly from Live CMP) */}
+                {renderArrow({
+                  x1: 500,
+                  bottom1: cmpBottom,
+                  x2: 760,
+                  bottom2: vahBottom,
+                  isBelow: levels.cmp >= levels.vah,
+                  label: levels.cmp >= levels.vah ? 'VAH BREAKOUT' : 'VAH HURDLE',
+                  price: levels.vah,
+                  color: '#00E5FF',
+                  badgeText: levels.cmp >= levels.vah ? 'BREAKOUT CONFIRMED' : 'INFLECTION HURDLE',
+                })}
+
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    bottom: `${vahBottom}%`,
+                    height: 4.5,
+                    backgroundColor: '#00E5FF',
+                    boxShadow: '0 0 16px #00E5FF, 0 0 35px #00E5FF',
+                    zIndex: 25,
+                    clipPath: `inset(0 ${100 - sweepProgress * 100}% 0 0)`,
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'absolute',
+                      right: 20,
+                      bottom: 8,
+                      backgroundColor: 'rgba(0, 229, 255, 0.98)',
+                      color: '#121417',
+                      fontFamily: FONTS.mono,
+                      fontSize: 12,
+                      fontWeight: 900,
+                      padding: '4px 12px',
+                      borderRadius: 6,
+                    }}
+                  >
+                    ⚔ VAH: ₹{fmtPrice(levels.vah)} [MONTHLY VALUE AREA HIGH BOUNDARY]
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* PHASE 4: EXPANSION TARGET HIGHWAY (ALL TARGETS MAPPED DIRECTLY FROM LIVE CMP) */}
+            {phase === 4 && (
+              <>
+                {/* Arrow to Target 1 (Mapped directly from Live CMP) */}
+                {renderArrow({
+                  x1: 500,
+                  bottom1: cmpBottom,
+                  x2: 720,
+                  bottom2: target1Bottom,
+                  isBelow: false,
+                  label: 'TARGET 1',
+                  price: levels.target1,
+                  color: '#10B981',
+                  badgeText: 'PRIMARY TARGET',
+                })}
+
+                {/* Arrow to Target 2 (Mapped directly from Live CMP) */}
+                {renderArrow({
+                  x1: 500,
+                  bottom1: cmpBottom,
+                  x2: 800,
+                  bottom2: target2Bottom,
+                  isBelow: false,
+                  label: 'TARGET 2',
+                  price: levels.target2,
+                  color: '#22D3EE',
+                  badgeText: 'HIGHWAY EXPANSION',
+                })}
+
+                {/* Shaded Expansion Target Highway Corridor connecting Target 1 and Target 2 */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: '52%',
+                    right: '16%',
+                    bottom: `${Math.min(target1Bottom, target2Bottom)}%`,
+                    height: `${Math.abs(target2Bottom - target1Bottom) + 2}%`,
+                    backgroundColor: 'rgba(34, 211, 238, 0.08)',
+                    border: '1.5px dashed rgba(34, 211, 238, 0.5)',
+                    borderRadius: 8,
+                    zIndex: 22,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: FONTS.mono,
+                      fontSize: 12,
+                      fontWeight: 900,
+                      color: '#22D3EE',
+                      backgroundColor: 'rgba(12, 16, 24, 0.85)',
+                      padding: '2px 10px',
+                      borderRadius: 4,
+                    }}
+                  >
+                    TARGET HIGHWAY CORRIDOR (₹{fmtPrice(levels.target1)} ➔ ₹{fmtPrice(levels.target2)})
+                  </span>
+                </div>
+              </>
+            )}
+
+            {/* PHASE 5: MACRO RISK MANAGEMENT & 200 DEMA TRAILING STOP */}
+            {phase === 5 && (
+              <>
+                {/* Downward Red Arrow to Trailing Stop (Mapped strictly from Live CMP) */}
+                {renderArrow({
+                  x1: 500,
+                  bottom1: cmpBottom,
+                  x2: 760,
+                  bottom2: stopBottom,
+                  isBelow: true,
+                  label: 'TRAILING STOP',
+                  price: levels.stop,
+                  color: '#EF4444',
+                  badgeText: 'CAPITAL DEFENSE FLOOR',
+                })}
+
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    bottom: `${stopBottom}%`,
+                    height: 4.5,
+                    backgroundColor: '#EF4444',
+                    boxShadow: '0 0 16px #EF4444, 0 0 35px #EF4444',
+                    zIndex: 25,
+                    clipPath: `inset(0 ${100 - sweepProgress * 100}% 0 0)`,
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'absolute',
+                      right: 20,
+                      bottom: 8,
+                      backgroundColor: 'rgba(239, 68, 68, 0.98)',
                       color: '#FFFFFF',
                       fontFamily: FONTS.mono,
                       fontSize: 12,
@@ -1564,7 +1426,7 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
                       borderRadius: 6,
                     }}
                   >
-                    🚀 200 DEMA: ₹{fmtPrice(levels.d200)} [TREND REVERSAL GATEWAY]
+                    🛡️ STRICT TRAILING STOP: ₹{fmtPrice(levels.stop)} [CAPITAL PROTECTION FLOOR]
                   </div>
                 </div>
               </>
@@ -1613,249 +1475,140 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
                   fontWeight: 600,
                 }}
               >
-                1D STUDY
+                1D TECHNICAL STUDY
               </span>
             </div>
 
-            {/* LEVEL CARDS STACK WITH SYNCHRONIZED SPOTLIGHT */}
+            {/* LEVEL CARDS STACK DYNAMICALLY SORTED RELATIVE TO LIVE CMP */}
+            {(() => {
+              // Mathematical Classification relative to Live CMP
+              const allLevels = [
+                { key: 'target2', name: 'Target 2 (Highway)', price: levels.target2, color: '#22D3EE', phaseMatch: phase === 4 },
+                { key: 'target1', name: 'Target 1 (Breakout)', price: levels.target1, color: '#10B981', phaseMatch: phase === 4 || phase === 0 },
+                { key: 'vah', name: 'VAH (Supply Ceiling)', price: levels.vah, color: '#00E5FF', phaseMatch: phase === 3 },
+                { key: 'd20', name: '20 DEMA (Dynamic Cushion)', price: levels.d20, color: '#10B981', phaseMatch: phase === 2 || phase === 0 },
+                { key: 'poc', name: 'POC (Point of Control)', price: levels.poc, color: '#F2CF1D', phaseMatch: phase === 1 },
+                { key: 'd50', name: '50 DEMA (Moving Avg)', price: levels.d50, color: '#F59E0B', phaseMatch: false },
+                { key: 'd100', name: '100 DEMA (Institutional)', price: levels.d100, color: '#FB7185', phaseMatch: false },
+                { key: 'd200', name: '200 DEMA (Macro Baseline)', price: levels.d200, color: '#EF4444', phaseMatch: phase === 5 },
+                { key: 'val', name: 'VAL (Value Area Low)', price: levels.val, color: '#DC2626', phaseMatch: phase === 1 },
+              ];
 
-            {/* 1. RESISTANCE & TARGETS (ABOVE CMP) */}
-            <div style={{ marginBottom: 12 }}>
-              <div
-                style={{
-                  fontFamily: FONTS.mono,
-                  fontSize: 11,
-                  fontWeight: 800,
-                  color: COLORS.breaking,
-                  letterSpacing: '0.08em',
-                  marginBottom: 6,
-                }}
-              >
-                ▲ RESISTANCE & TARGETS (ABOVE CMP)
-              </div>
+              const aboveCmp = allLevels.filter(l => l.price > levels.cmp).sort((a, b) => b.price - a.price);
+              const belowCmp = allLevels.filter(l => l.price <= levels.cmp).sort((a, b) => b.price - a.price);
 
-              {/* DEMA 200 Card */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '7px 12px',
-                  borderRadius: 6,
-                  backgroundColor: phase === 5 ? 'rgba(239, 68, 68, 0.28)' : 'rgba(244, 241, 232, 0.03)',
-                  border: phase === 5 ? '1.5px solid #EF4444' : '1px solid rgba(244, 241, 232, 0.06)',
-                  boxShadow: phase === 5 ? '0 0 16px rgba(239, 68, 68, 0.4)' : 'none',
-                  transform: phase === 5 ? 'scale(1.03)' : 'scale(1.0)',
-                  opacity: phase === 0 || phase === 5 ? 1.0 : 0.32,
-                  marginBottom: 5,
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700, color: '#FFFFFF' }}>
-                  DEMA 200 (Macro)
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#EF4444' }}>
-                  ₹{fmtPrice(levels.d200)}
-                </span>
-              </div>
+              const renderLevelCard = (item) => {
+                const diff = Math.abs(levels.cmp - item.price);
+                const pct = levels.cmp > 0 ? (diff / levels.cmp) * 100 : 0;
+                const isAbove = item.price > levels.cmp;
+                const isLit = item.phaseMatch;
 
-              {/* DEMA 100 Card */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '7px 12px',
-                  borderRadius: 6,
-                  backgroundColor: phase === 5 ? 'rgba(251, 113, 133, 0.28)' : 'rgba(244, 241, 232, 0.03)',
-                  border: phase === 5 ? '1.5px solid #FB7185' : '1px solid rgba(244, 241, 232, 0.06)',
-                  transform: phase === 5 ? 'scale(1.03)' : 'scale(1.0)',
-                  opacity: phase === 0 || phase === 5 ? 1.0 : 0.32,
-                  marginBottom: 5,
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700, color: '#FFFFFF' }}>
-                  DEMA 100 (Target)
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#FB7185' }}>
-                  ₹{fmtPrice(levels.d100)}
-                </span>
-              </div>
+                return (
+                  <div
+                    key={item.key}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '6px 12px',
+                      borderRadius: 6,
+                      backgroundColor: isLit ? `${item.color}26` : 'rgba(244, 241, 232, 0.03)',
+                      border: isLit ? `2px solid ${item.color}` : '1px solid rgba(244, 241, 232, 0.06)',
+                      boxShadow: isLit ? `0 0 16px ${item.color}44` : 'none',
+                      transform: isLit ? 'scale(1.03)' : 'scale(1.0)',
+                      opacity: phase === 0 || isLit ? 1.0 : 0.40,
+                      marginBottom: 4,
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    <span style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 700, color: isLit ? item.color : '#FFFFFF' }}>
+                      {isLit ? '◈ ' : ''}{item.name}
+                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{ fontFamily: FONTS.mono, fontSize: 10, color: isAbove ? '#10B981' : '#FE6B3D', fontWeight: 700 }}>
+                        {isAbove ? `+${pct.toFixed(2)}%` : `-${pct.toFixed(2)}%`}
+                      </span>
+                      <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 900, color: isLit ? '#FFFFFF' : item.color }}>
+                        ₹{fmtPrice(item.price)}
+                      </span>
+                    </div>
+                  </div>
+                );
+              };
 
-              {/* VAH Card */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '7px 12px',
-                  borderRadius: 6,
-                  backgroundColor: phase === 4 ? 'rgba(34, 211, 238, 0.30)' : 'rgba(244, 241, 232, 0.03)',
-                  border: phase === 4 ? '2px solid #22D3EE' : '1px solid rgba(244, 241, 232, 0.06)',
-                  boxShadow: phase === 4 ? '0 0 20px rgba(34, 211, 238, 0.45)' : 'none',
-                  transform: phase === 4 ? 'scale(1.04)' : 'scale(1.0)',
-                  opacity: phase === 0 || phase === 4 ? 1.0 : 0.32,
-                  marginBottom: 5,
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 800, color: '#22D3EE' }}>
-                  ↗ VAH Corridor
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#22D3EE' }}>
-                  ₹{fmtPrice(levels.vah)}
-                </span>
-              </div>
+              return (
+                <>
+                  {/* 1. UPSIDE TARGETS (ABOVE CMP) */}
+                  <div style={{ marginBottom: 8 }}>
+                    <div
+                      style={{
+                        fontFamily: FONTS.mono,
+                        fontSize: 10,
+                        fontWeight: 800,
+                        color: '#10B981',
+                        letterSpacing: '0.08em',
+                        marginBottom: 4,
+                      }}
+                    >
+                      ▲ UPSIDE TARGETS (ABOVE CMP)
+                    </div>
+                    {aboveCmp.map(renderLevelCard)}
+                  </div>
 
-              {/* DEMA 50 Card */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '7px 12px',
-                  borderRadius: 6,
-                  backgroundColor: phase === 3 ? 'rgba(242, 207, 29, 0.30)' : 'rgba(244, 241, 232, 0.03)',
-                  border: phase === 3 ? '2px solid #F2CF1D' : '1px solid rgba(244, 241, 232, 0.06)',
-                  boxShadow: phase === 3 ? '0 0 20px rgba(242, 207, 29, 0.45)' : 'none',
-                  transform: phase === 3 ? 'scale(1.04)' : 'scale(1.0)',
-                  opacity: phase === 0 || phase === 3 ? 1.0 : 0.32,
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 800, color: '#F2CF1D' }}>
-                  ⚔ DEMA 50 (Hurdle)
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#F2CF1D' }}>
-                  ₹{fmtPrice(levels.d50)}
-                </span>
-              </div>
-            </div>
+                  {/* 2. ACTIVE PIVOT (CMP) - ALWAYS PROMINENT */}
+                  <div
+                    style={{
+                      backgroundColor: 'rgba(16, 185, 129, 0.20)',
+                      border: '1.5px solid #10B981',
+                      borderRadius: 8,
+                      padding: '8px 14px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      margin: '8px 0',
+                      boxShadow: '0 0 16px rgba(16, 185, 129, 0.3)',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 800, color: '#10B981' }}>
+                        ● CMP CURRENT PIVOT
+                      </div>
+                      <div style={{ fontFamily: FONTS.ui, fontSize: 10, color: COLORS.muted }}>
+                        Active Boundary Pivot
+                      </div>
+                    </div>
+                    <div style={{ fontFamily: FONTS.mono, fontSize: 16, fontWeight: 900, color: '#FFFFFF' }}>
+                      ₹{fmtPrice(levels.cmp)}
+                    </div>
+                  </div>
 
-            {/* 2. ACTIVE PIVOT (CMP) - ALWAYS PROMINENT */}
-            <div
-              style={{
-                backgroundColor: 'rgba(16, 185, 129, 0.20)',
-                border: '1.5px solid #10B981',
-                borderRadius: 8,
-                padding: '8px 14px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                margin: '10px 0',
-                boxShadow: '0 0 16px rgba(16, 185, 129, 0.3)',
-              }}
-            >
-              <div>
-                <div style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 800, color: '#10B981' }}>
-                  ● CMP CURRENT PIVOT
-                </div>
-                <div style={{ fontFamily: FONTS.ui, fontSize: 10, color: COLORS.muted }}>
-                  Active Boundary Threshold
-                </div>
-              </div>
-              <div style={{ fontFamily: FONTS.mono, fontSize: 16, fontWeight: 900, color: '#FFFFFF' }}>
-                ₹{fmtPrice(levels.cmp)}
-              </div>
-            </div>
-
-            {/* 3. DYNAMIC SUPPORTS (BELOW CMP) */}
-            <div>
-              <div
-                style={{
-                  fontFamily: FONTS.mono,
-                  fontSize: 11,
-                  fontWeight: 800,
-                  color: COLORS.bullish,
-                  letterSpacing: '0.08em',
-                  marginBottom: 6,
-                }}
-              >
-                ▼ DYNAMIC SUPPORTS (BELOW CMP)
-              </div>
-
-              {/* DEMA 20 Card */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '7px 12px',
-                  borderRadius: 6,
-                  backgroundColor: phase === 2 ? 'rgba(16, 185, 129, 0.28)' : 'rgba(244, 241, 232, 0.03)',
-                  border: phase === 2 ? '2px solid #10B981' : '1px solid rgba(244, 241, 232, 0.06)',
-                  boxShadow: phase === 2 ? '0 0 20px rgba(16, 185, 129, 0.45)' : 'none',
-                  transform: phase === 2 ? 'scale(1.04)' : 'scale(1.0)',
-                  opacity: phase === 0 || phase === 2 ? 1.0 : 0.32,
-                  marginBottom: 5,
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 800, color: '#10B981' }}>
-                  ✔ DEMA 20 (Support)
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#10B981' }}>
-                  ₹{fmtPrice(levels.d20)}
-                </span>
-              </div>
-
-              {/* POC Card */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '7px 12px',
-                  borderRadius: 6,
-                  backgroundColor: phase === 1 ? 'rgba(242, 207, 29, 0.30)' : 'rgba(244, 241, 232, 0.03)',
-                  border: phase === 1 ? '2px solid #F2CF1D' : '1px solid rgba(244, 241, 232, 0.06)',
-                  boxShadow: phase === 1 ? '0 0 20px rgba(242, 207, 29, 0.45)' : 'none',
-                  transform: phase === 1 ? 'scale(1.04)' : 'scale(1.0)',
-                  opacity: phase === 0 || phase === 1 ? 1.0 : 0.32,
-                  marginBottom: 5,
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 800, color: '#F2CF1D' }}>
-                  ★ POC (Point of Control)
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#F2CF1D' }}>
-                  ₹{fmtPrice(levels.poc)}
-                </span>
-              </div>
-
-              {/* VAL Card */}
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '7px 12px',
-                  borderRadius: 6,
-                  backgroundColor: phase === 1 ? 'rgba(239, 68, 68, 0.28)' : 'rgba(244, 241, 232, 0.03)',
-                  border: phase === 1 ? '1.5px solid #EF4444' : '1px solid rgba(244, 241, 232, 0.06)',
-                  transform: phase === 1 ? 'scale(1.03)' : 'scale(1.0)',
-                  opacity: phase === 0 || phase === 1 ? 1.0 : 0.32,
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <span style={{ fontFamily: FONTS.mono, fontSize: 12, fontWeight: 700, color: '#FFFFFF' }}>
-                  VAL (Value Area Low)
-                </span>
-                <span style={{ fontFamily: FONTS.mono, fontSize: 13, fontWeight: 900, color: '#EF4444' }}>
-                  ₹{fmtPrice(levels.val)}
-                </span>
-              </div>
-            </div>
+                  {/* 3. DYNAMIC SUPPORTS (BELOW CMP) */}
+                  <div>
+                    <div
+                      style={{
+                        fontFamily: FONTS.mono,
+                        fontSize: 10,
+                        fontWeight: 800,
+                        color: '#FE6B3D',
+                        letterSpacing: '0.08em',
+                        marginBottom: 4,
+                      }}
+                    >
+                      ▼ DYNAMIC SUPPORTS (BELOW CMP)
+                    </div>
+                    {belowCmp.map(renderLevelCard)}
+                  </div>
+                </>
+              );
+            })()}
           </div>
 
           {/* CONFIRMATION GAUGES (BOTTOM OF SIDEBAR) */}
           <div
             style={{
               borderTop: '1px solid rgba(244, 241, 232, 0.12)',
-              paddingTop: 12,
-              marginTop: 10,
+              paddingTop: 10,
+              marginTop: 8,
             }}
           >
             <div
@@ -1864,27 +1617,27 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
                 fontSize: 11,
                 fontWeight: 800,
                 color: COLORS.accent,
-                marginBottom: 8,
+                marginBottom: 6,
               }}
             >
               DIRECTIONAL CONFIRMATION
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
               <span style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.muted }}>
-                Volume Absorption:
+                Session Turnover:
               </span>
-              <span style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 800, color: '#10B981' }}>
-                CONFIRMED
+              <span style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 800, color: '#F2CF1D' }}>
+                ₹{levels.turnover_cr} CR
               </span>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
               <span style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.muted }}>
-                Open Interest (OI) Trend:
+                Target Highway:
               </span>
               <span style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 800, color: '#22D3EE' }}>
-                +14.2% (LONG ACCUM)
+                ₹{fmtPrice(levels.target1)} ➔ ₹{fmtPrice(levels.target2)}
               </span>
             </div>
 
@@ -1898,8 +1651,8 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
                 display: 'flex',
               }}
             >
-              <div style={{ width: '74%', backgroundColor: '#10B981' }} />
-              <div style={{ width: '26%', backgroundColor: '#EF4444' }} />
+              <div style={{ width: '78%', backgroundColor: '#10B981' }} />
+              <div style={{ width: '22%', backgroundColor: '#EF4444' }} />
             </div>
             <div
               style={{
@@ -1911,8 +1664,8 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
                 marginTop: 4,
               }}
             >
-              <span>BUY VOL: 74%</span>
-              <span>SELL: 26%</span>
+              <span>INSTITUTIONAL BUY: 78%</span>
+              <span>SELL: 22%</span>
             </div>
           </div>
         </div>
@@ -1938,38 +1691,12 @@ export const StockYouTubeExplainerCore = ({ manifest: propManifest, manifestPath
           contextChip={strapConfig.contextChip}
           headline={strapConfig.headline}
           rightSource={strapConfig.rightSource}
-          vertical={false}
         />
       )}
 
-      {/* 6. EDUCATIONAL COMPLIANCE WATERMARK RIBBON */}
-      {showHud && (
-        <div style={{ position: 'absolute', bottom: 18, right: 96, zIndex: 25 }}>
-          <EducationalRibbon
-            text="FOR TECHNICAL CHART STUDY ONLY · NOT SEBI REGISTERED INVESTMENT ADVICE"
-            vertical={false}
-          />
-        </div>
-      )}
-
-      {/* 7. WHITE FLASH CUT AT BEAT TRANSITIONS */}
-      {flashOpacity > 0 && (
-        <AbsoluteFill
-          style={{
-            backgroundColor: '#FFFFFF',
-            opacity: flashOpacity,
-            zIndex: 90,
-            pointerEvents: 'none',
-          }}
-        />
-      )}
-
-      {/* 8. SLANTED FINALE WIPE */}
+      {/* 6. SLANTED END WIPE AT OUTRO BOUNDARY */}
       {frame >= endWipe && (
-        <SlantedEndWipe
-          progress={clamp01((frame - endWipe) / 18)}
-          vertical={false}
-        />
+        <SlantedEndWipe progress={(frame - endWipe) / 12} />
       )}
     </AbsoluteFill>
   );
